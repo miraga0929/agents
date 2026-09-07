@@ -35,7 +35,7 @@ conda activate agents
 - **라이선스 주의**: TimesFM Non-Commercial License v1.0 — 비상업적 개인 용도로만 사용 가능. 상업적 활용 계획이 있다면 별도 검토 필요.
 - 저장 위치: `D:\dev\project_agents\models\timesfm-3.0\`
 - 다운로드: 동일하게 `hf.exe` 직접 호출로 완료.
-- 다음 단계: `agents` conda 환경에 `pip install timesfm`(또는 requirements에 명시된 패키지) + `torch` 설치 필요 (아직 미설치).
+- `agents` conda 환경에 `torch`(cu126) + `timesfm[torch]`(PyPI 배포명은 `timesfm`, import는 `timesfm3`) + `fastapi` + `uvicorn` 설치 완료. 상세는 4번 섹션 참고.
 
 ## 2. llama.cpp 다운로드 및 서버 셋업 — ✅ 완료 (2026-09-07)
 
@@ -78,29 +78,67 @@ conda activate agents
   - `hermes config set` 으로 세부 옵션(메모리 경로 등) 추가 조정.
   - TimesFM 실행 함수와 뉴스/공시 스크래핑 도구를 Hermes 스킬(`SKILL.md`)로 등록해 툴 콜링 연결.
 
-### 3-1. 실행 스크립트 — ✅ 완료 (2026-09-07)
+### 3-1. Hermes 데스크톱 앱(UI) 빌드 — ✅ 완료 (2026-09-07)
 
-매번 수동으로 `Start-Process`를 치는 대신, llama-server 기동 + Hermes 대화형 실행을 한 번에 처리하는 스크립트를 작성함.
+터미널 채팅만으로는 UI가 아쉬워서, Hermes가 기본 내장하는 Electron 데스크톱 앱을 빌드함 (다른 옵션으로 `hermes dashboard`(웹 대시보드, 127.0.0.1:9119)도 있었으나 데스크톱 앱을 선택).
+
+- 빌드: `hermes desktop --build-only` (npm install + Electron 패키징, 최초 1회 수 분 소요).
+- 결과물: `C:\Users\paul7\AppData\Local\hermes\hermes-agent\apps\desktop\release\win-unpacked\Hermes.exe` (214MB).
+- **검증 한계**: 이 프로젝트 작업은 비대화형 자동화 셸(터미널 도구)에서 수행되는데, GUI 앱은 이 환경에 표시할 디스플레이가 없어 창이 뜨는지 여부를 직접 확인할 수 없었음. 대신 `logs\agent.log`를 보면 이전 CLI 세션에서 llama-server(custom provider, qwen3.8-27b)로 정상적으로 대화가 오간 기록은 확인됨 — 백엔드 연결 자체는 검증됨. **실제 창이 뜨는지는 사용자가 직접 실행해서 확인 필요.**
+
+### 3-2. 실행 스크립트 — ✅ 완료, 사용자 확인으로 데스크톱 창 정상 동작 검증됨 (2026-09-07)
+
+매번 수동으로 `Start-Process`를 치는 대신, llama-server 기동 + Hermes 실행을 한 번에 처리하는 스크립트를 작성함.
 
 - **[scripts/start-agent.ps1](../scripts/start-agent.ps1)**
   - llama-server가 이미 `http://127.0.0.1:8080/health`에 응답하면 재사용, 아니면 숨겨진 백그라운드 프로세스로 새로 기동 (로그: `bin\llama.cpp\server.out.log` / `server.err.log`).
   - `/health`를 폴링해 모델 로드 완료까지 대기 (기본 최대 180초, 파라미터로 조정 가능).
-  - 준비되면 `hermes.exe`를 포그라운드 대화형으로 실행 (종료: Ctrl+C 또는 `/exit`).
-  - 모델 경로, 컨텍스트 크기(기본 65536), 포트 등은 전부 파라미터로 오버라이드 가능.
-  - 스크립트를 닫아도 llama-server 프로세스는 백그라운드에 남아 있음.
+  - 준비되면 Hermes 데스크톱 앱(`Hermes.exe`)을 실행.
+  - 모델 경로, 컨텍스트 크기(기본 65536), 포트, 데스크톱 앱 경로 등은 전부 파라미터로 오버라이드 가능.
+  - 스크립트/앱을 닫아도 llama-server 프로세스는 백그라운드에 남아 있음.
 - **[scripts/stop-agent.ps1](../scripts/stop-agent.ps1)**
   - 백그라운드에 남아있는 `llama-server` 프로세스를 찾아 종료.
-- 검증: 경로 존재 여부(`llama-server.exe`, `hermes.exe`, 모델 파일)와 `/health` 폴링 로직은 확인 완료. `hermes.exe`의 대화형 REPL 자체는 비대화형 자동화 세션에서는 실행할 수 없어 실제 터미널에서 직접 1회 확인 필요.
+- 검증 완료: 경로 존재 여부(`llama-server.exe`, `Hermes.exe`, 모델 파일), `/health` 폴링 로직, llama-server 기동(9초 소요) — 전부 정상.
+- 사용자가 직접 `scripts\start-agent.ps1`을 실행해 Hermes 데스크톱 창이 정상적으로 뜨는 것을 확인함. llama.cpp + Hermes Agent(데스크톱 UI) 로컬 파이프라인 1~3단계 end-to-end 동작 확인 완료.
 
-## 4. 통합 파이프라인 연결 (다음 단계, 상세 설계는 추후)
+## 4. TimesFM-3.0 HTTP 서버 구축 — ✅ 서버는 완료, 스킬 연동은 미완료 (2026-09-07)
 
-- TimesFM(정량) + Qwen3.8-27B 정성 분석 결과를 Hermes Agent가 종합하는 파이프라인 스크립트 작성.
-- 우선순위는 1~3단계 완료 후 재정리.
+TimesFM은 LLM이 아니라 순수 수치 예측 모델이라 "대화 상대"가 아닌 **Qwen(Hermes)이 필요할 때 호출하는 도구**로 연결한다. 두 가지 방식(CLI 스킬 vs 경량 HTTP 서버) 중 **경량 HTTP 서버 방식을 채택** — llama-server와 동일한 패턴으로 상시 로드해두면 응답이 빠르고 구조가 일관됨.
+
+- 구현: **[services/timesfm_server.py](../services/timesfm_server.py)** (FastAPI)
+  - `GET /health` — 헬스체크(모델 로드 여부 포함)
+  - `POST /predict` — `{"context": [과거 값들], "horizon": N, "return_quantiles": true}` → `{"forecast": [...], "quantiles": [...]}`
+  - 모델은 첫 요청 시 지연 로딩(싱글턴)해 프로세스 생애주기 동안 한 번만 로드.
+- 실제 TimesFM 3.0 파이썬 API는 공식 저장소의 데모 노트북(`timesfm3-usage/notebooks/promotion_and_synthetic_parity_demo.ipynb`)에서 직접 확인해 반영함: `from timesfm3 import TimesFM3Forecaster`, `TimesFM3Forecaster.from_pretrained(path, per_core_batch_size=4)`, `.predict(context=, horizon=, return_quantiles=)` → `.forecast`, `.quantiles`.
+  - 주의: WebFetch로 조사했을 때 클래스명이 `TimesFM3Evaluator`/`ModelConfig`로 잘못 요약된 적이 있었음 — 실제로는 `TimesFM3Forecaster`. 이런 API 디테일은 WebFetch 요약만 믿지 말고 원본 노트북/소스를 직접 받아 확인 필요.
+- 검증 완료:
+  - 로컬 경로(`D:\dev\project_agents\models\timesfm-3.0`)에서 로드 테스트: 2.18초, `device=cuda`.
+  - HTTP 통합 테스트: 포트 8081에서 기동 후 `/health` 확인, `/predict`에 1~20 선형 시계열 + horizon=5 요청 → `[21, 22, 23, 24, 25]` 정확히 예측.
+- **[scripts/start-agent.ps1](../scripts/start-agent.ps1)/[stop-agent.ps1](../scripts/stop-agent.ps1)에 통합 완료**: llama-server와 동일한 패턴(이미 떠 있으면 재사용 / 없으면 백그라운드 기동 / `/health` 폴링 / 종료 시 프로세스 탐지·종료)으로 TimesFM 서버(포트 8081)도 함께 관리하도록 확장. `stop-agent.ps1`은 `python.exe -m uvicorn timesfm_server:app` 커맨드라인을 가진 프로세스를 찾아 종료.
+
+### 두 모델(Qwen ↔ TimesFM)이 실행 시 오가는 방식
+
+MCP를 쓰는 게 아니라 **Hermes에 내장된 자체 스킬/툴 콜링 시스템**을 사용한다. 사용자가 "TimesFM 돌려줘"라고 직접 명령할 필요 없음:
+
+1. 사용자가 Hermes 데스크톱 앱에서 자연어로 요청 (예: "삼성전자 최근 60일 종가로 5일 뒤까지 예측해서 리포트 만들어줘").
+2. Qwen3.8-27B(llama-server 경유)가 요청을 분석해 시계열 예측 도구가 필요하다고 스스로 판단.
+3. Hermes 스킬(`SKILL.md`)에 "시계열 예측이 필요하면 `POST http://127.0.0.1:8081/predict`를 호출하라"는 지침이 등록되어 있으면, Qwen이 자동으로 도구 호출(tool call) 생성.
+4. TimesFM 서버가 예측값 JSON 반환.
+5. Qwen이 그 수치와 (필요시) 뉴스/공시 등 정성적 정보를 종합해 자연어 리포트로 응답.
+
+즉 Qwen과 TimesFM 둘 다 상시 백그라운드 서버로 떠 있고, 사용자는 Hermes 하나와만 대화하면 되며 어느 모델을 언제 쓸지는 Qwen이 스킬 정의를 참고해 스스로 판단한다.
+
+**미완료 — 다음 단계**: 위 3번의 `SKILL.md`가 아직 작성되지 않음. 이게 있어야 Qwen이 TimesFM 호출을 실제로 트리거함. 그 전까지는 TimesFM 서버가 떠 있어도 Hermes가 "언제 써야 하는지" 모르는 상태 (수동으로 curl 등으로 호출하는 것은 가능).
 
 ## 진행 순서 요약
 
-1. `conda create -n agents python=3.11` 로 격리 환경 생성
-2. Qwen3.8-27B GGUF, TimesFM-3.0 가중치 다운로드
-3. llama.cpp(CUDA 빌드) 설치 후 `llama-server`로 Qwen 모델 서빙 확인
-4. Hermes Agent 공식 인스톨러 실행 → `hermes model`로 llama.cpp 엔드포인트 연결
-5. TimesFM 실행 스크립트를 Hermes 스킬로 등록해 툴 콜링 연동 테스트
+1. ✅ `conda create -n agents python=3.11` 로 격리 환경 생성
+2. ✅ Qwen3.8-27B GGUF, TimesFM-3.0 가중치 다운로드
+3. ✅ llama.cpp(CUDA 빌드) 설치 후 `llama-server`로 Qwen 모델 서빙 확인
+4. ✅ Hermes Agent 공식 인스톨러 실행 → `hermes config set`으로 llama.cpp 엔드포인트 연결, 데스크톱 UI 빌드
+5. ✅ TimesFM을 HTTP 서버로 구축, 실행 스크립트에 통합
+6. ⬜ TimesFM 호출용 Hermes 스킬(`SKILL.md`) 작성 및 등록 — **다음에 진행**
+7. ⬜ 뉴스/공시 스크래핑 도구 연동 (정성적 분석용)
+8. ⬜ 실제 종목 데이터로 end-to-end 리포트 생성 테스트
+
+작업 상세 기록은 [work_log_20260907.md](work_log_20260907.md) 참고.
