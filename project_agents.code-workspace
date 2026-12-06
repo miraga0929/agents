@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../vaults"
+		}
+	],
+	"settings": {
+		"powershell.cwd": "project_agents"
+	}
+}

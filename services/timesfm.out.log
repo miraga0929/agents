@@ -1,4 +1,0 @@
-INFO:     127.0.0.1:58103 - "GET /health HTTP/1.1" 200 OK
-Loading weights from local directory
-INFO:     127.0.0.1:51551 - "POST /predict HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51552 - "GET /health HTTP/1.1" 200 OK

@@ -2,8 +2,8 @@
 # 사용: .\run-compare.ps1 -Label qwen4
 param([Parameter(Mandatory)][string]$Label)
 
-$ask = "D:\dev\project_agents\agents\scripts\ask-local.ps1"
-$root = "D:\dev\project_agents\agents\work\compare"
+$ask = "D:\dev\project_agents\scripts\ask-local.ps1"
+$root = "D:\dev\project_agents\work\compare"
 $out = Join-Path $root $Label
 New-Item -ItemType Directory -Force $out | Out-Null
 $statsFile = Join-Path $out "stats.txt"

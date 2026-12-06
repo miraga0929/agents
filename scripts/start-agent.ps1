@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    agents\configs\<이름>.json 에 정의된 구성(LLM 백엔드 + 보조 서비스 + Hermes)을 띄운다.
+    configs\<이름>.json 에 정의된 구성(LLM 백엔드 + 보조 서비스 + Hermes)을 띄운다.
 
 .DESCRIPTION
     config 한 개가 "지금 떠 있어야 할 전체 스택"이다.

@@ -1,6 +1,0 @@
-INFO:     Started server process [8980]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:8081 (Press CTRL+C to quit)
-2026-09-07 17:22:51,477 INFO Loading TimesFM-3.0 from D:\dev\project_agents\models\timesfm-3.0 on device=cuda ...
-2026-09-07 17:22:53,641 INFO TimesFM-3.0 loaded (device=cuda).

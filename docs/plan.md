@@ -1,6 +1,6 @@
 # 로컬 개인 에이전트 시스템 구축 계획
 
-목표: `llama.cpp` + Hermes Agent 기반 로컬 개인 AI 에이전트 시스템을 구축하고, TimesFM-3.0을 연동해 주가/시계열 데이터 분석에 활용한다. 설계 배경은 [00_Design.md](../../../vaults/05_Develop_AI_Agents/01_SetupAIAgents/00_Design.md) 참고.
+목표: `llama.cpp` + Hermes Agent 기반 로컬 개인 AI 에이전트 시스템을 구축하고, TimesFM-3.0을 연동해 주가/시계열 데이터 분석에 활용한다. 설계 배경은 [00_Design.md](../../vaults/05_Develop_AI_Agents/01_SetupAIAgents/00_Design.md) 참고.
 
 ## 0. 사전 준비: Python 가상환경 분리 — ✅ 완료 (2026-09-07)
 

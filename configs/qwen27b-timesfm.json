@@ -20,7 +20,7 @@
       "enabled": true,
       "python": "C:\\Users\\paul7\\.conda\\envs\\agents\\python.exe",
       "module": "timesfm_server:app",
-      "workdir": "D:\\dev\\project_agents\\agents\\services",
+      "workdir": "D:\\dev\\project_agents\\services",
       "port": 8081,
       "health_path": "/health",
       "health_mode": "status",

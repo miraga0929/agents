@@ -1,0 +1,15 @@
+# 대용량 / 외부 바이너리·모델·데이터 (git 으로 관리하지 않음)
+/bin/
+/comfyui/
+/models/
+/strata/
+/data/
+
+# 실행 중 생기는 파일
+/status/
+*.log
+__pycache__/
+*.pyc
+
+# Claude Code 개인 설정
+.claude/settings.local.json

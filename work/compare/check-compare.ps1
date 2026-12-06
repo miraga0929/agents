@@ -1,6 +1,6 @@
 # T1~T4 결과를 규칙대로 채점한다. 사용: .\check-compare.ps1 -Label qwen4
 param([Parameter(Mandatory)][string]$Label)
-$root = "D:\dev\project_agents\agents\work\compare"
+$root = "D:\dev\project_agents\work\compare"
 $d = Join-Path $root $Label
 function Read-J($p) { if (Test-Path $p) { try { Get-Content $p -Raw -Encoding utf8 | ConvertFrom-Json } catch { $null } } }
 function Write-Check($name, $ok, $detail = "") { "{0}  {1}{2}" -f ($(if ($ok) { "PASS" } else { "FAIL" })), $name, $(if ($detail) { "  -> $detail" } else { "" }) }

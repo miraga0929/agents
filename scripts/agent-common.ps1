@@ -1,5 +1,5 @@
 # start-agent.ps1 / stop-agent.ps1 이 dot-source 하는 공통 함수 모음.
-# 실행 구성은 agents\configs\*.json 에 정의한다 (LLM 백엔드, 보조 서비스, Hermes 실행 여부).
+# 실행 구성은 configs\*.json 에 정의한다 (LLM 백엔드, 보조 서비스, Hermes 실행 여부).
 # llama.cpp / Strata / 이미지 모델은 GPU 를 나눠 쓸 수 없으므로, 새 config 를 시작하면 그 config 에 없는 것은 먼저 종료한다.
 
 $script:ConfigDir = Join-Path (Split-Path $PSScriptRoot -Parent) "configs"

@@ -41,7 +41,7 @@ try {
     $h = Invoke-RestMethod -Uri "$BaseUrl/health" -TimeoutSec 5
 } catch {
     Write-Host "[ask-local] llama-server 가 $BaseUrl 에서 응답하지 않습니다. 먼저 실행하세요:" -ForegroundColor Yellow
-    Write-Host "  D:\dev\project_agents\agents\scripts\start-agent.ps1 -Config qwen4-35b"
+    Write-Host "  D:\dev\project_agents\scripts\start-agent.ps1 -Config qwen4-35b"
     exit 2
 }
 

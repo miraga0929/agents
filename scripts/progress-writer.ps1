@@ -15,7 +15,7 @@
 
 [CmdletBinding()]
 param(
-    [string]$OutFile = "D:\dev\project_agents\agents\status\progress.json",
+    [string]$OutFile = "D:\dev\project_agents\status\progress.json",
     [string]$LogDir = "C:\Users\paul7\AppData\Local\Temp\claude\d--dev-project-agents\c1393cc1-75c6-4040-9518-df138097b8aa\scratchpad",
     [string]$ComfyDir = "D:\dev\project_agents\comfyui",
     [int]$IntervalSec = 3,

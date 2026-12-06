@@ -20,7 +20,7 @@ param(
     [string]$PromptFile,
     [string]$OutFile,
     [string]$Model,
-    [string]$WorkDir = "D:\dev\project_agents\agents\work\gemini\run",
+    [string]$WorkDir = "D:\dev\project_agents\work\gemini\run",
     [int]$TimeoutSec = 600
 )
 
