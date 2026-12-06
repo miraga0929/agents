@@ -1,0 +1,92 @@
+[
+  {
+    "id": "rice_cake_lump",
+    "name": "떡뭉치",
+    "tier": 1,
+    "hp": 20,
+    "attack": 5,
+    "speed": 0.5,
+    "exp": 7
+  },
+  {
+    "id": "crayon",
+    "name": "크레용",
+    "tier": 1,
+    "hp": 30,
+    "attack": 6,
+    "speed": 2.5,
+    "exp": 9
+  },
+  {
+    "id": "jelly",
+    "name": "젤리",
+    "tier": 2,
+    "hp": 60,
+    "attack": 15,
+    "speed": 1.0,
+    "exp": 21
+  },
+  {
+    "id": "cotton_candy",
+    "name": "솜사탕",
+    "tier": 2,
+    "hp": 80,
+    "attack": 18,
+    "speed": 3.0,
+    "exp": 26
+  },
+  {
+    "id": "milk_bottle",
+    "name": "우유병",
+    "tier": 3,
+    "hp": 150,
+    "attack": 40,
+    "speed": 0.5,
+    "exp": 55
+  },
+  {
+    "id": "bean_bean",
+    "name": "콩콩이",
+    "tier": 3,
+    "hp": 180,
+    "attack": 45,
+    "speed": 2.5,
+    "exp": 63
+  },
+  {
+    "id": "umbrella",
+    "name": "우산이",
+    "tier": 4,
+    "hp": 400,
+    "attack": 90,
+    "speed": 1.0,
+    "exp": 130
+  },
+  {
+    "id": "pencil",
+    "name": "펜슬",
+    "tier": 4,
+    "hp": 500,
+    "attack": 110,
+    "speed": 3.0,
+    "exp": 160
+  },
+  {
+    "id": "soap_bar",
+    "name": "비누",
+    "tier": 5,
+    "hp": 900,
+    "attack": 200,
+    "speed": 0.5,
+    "exp": 290
+  },
+  {
+    "id": "cloud",
+    "name": "구름",
+    "tier": 5,
+    "hp": 1200,
+    "attack": 260,
+    "speed": 2.5,
+    "exp": 380
+  }
+]

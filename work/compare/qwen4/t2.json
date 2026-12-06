@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sock_ghost",
+    "name": "양말귀신",
+    "tier": 1,
+    "hp": 20,
+    "attack": 2,
+    "speed": 1.0,
+    "exp": 4
+  },
+  {
+    "id": "crayon_snail",
+    "name": "크레용달팽이",
+    "tier": 1,
+    "hp": 30,
+    "attack": 3,
+    "speed": 2.2,
+    "exp": 6
+  },
+  {
+    "id": "paper_tiger",
+    "name": "종이비행호랑이",
+    "tier": 2,
+    "hp": 80,
+    "attack": 8,
+    "speed": 0.8,
+    "exp": 16
+  },
+  {
+    "id": "broccoli_alien",
+    "name": "브로콜리외계인",
+    "tier": 2,
+    "hp": 100,
+    "attack": 12,
+    "speed": 2.0,
+    "exp": 22
+  },
+  {
+    "id": "cola_mummy",
+    "name": "콜라도라미야",
+    "tier": 3,
+    "hp": 250,
+    "attack": 25,
+    "speed": 1.2,
+    "exp": 50
+  },
+  {
+    "id": "homework_lavadragon",
+    "name": "숙제용암용",
+    "tier": 3,
+    "hp": 300,
+    "attack": 40,
+    "speed": 2.5,
+    "exp": 70
+  },
+  {
+    "id": "fridge_golem",
+    "name": "냉장고거인",
+    "tier": 4,
+    "hp": 700,
+    "attack": 70,
+    "speed": 0.6,
+    "exp": 140
+  },
+  {
+    "id": "vacuum_whale",
+    "name": "진공청소고래",
+    "tier": 4,
+    "hp": 900,
+    "attack": 100,
+    "speed": 1.9,
+    "exp": 190
+  },
+  {
+    "id": "bedtime_beast",
+    "name": "취침시간괴수",
+    "tier": 5,
+    "hp": 1500,
+    "attack": 180,
+    "speed": 1.1,
+    "exp": 330
+  },
+  {
+    "id": "universe_final_boss",
+    "name": "우주최종보스",
+    "tier": 5,
+    "hp": 2000,
+    "attack": 250,
+    "speed": 2.8,
+    "exp": 450
+  }
+]

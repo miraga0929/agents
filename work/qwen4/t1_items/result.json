@@ -1,0 +1,182 @@
+[
+  {
+    "id": "sticky_sock",
+    "name": "끈적한 양말",
+    "rarity": "common",
+    "type": "armor",
+    "effect": "발바닥이 찰싹 붙어서 적이 따라잡아도 미끄러져 넘어진다.",
+    "power": 12,
+    "price": 60
+  },
+  {
+    "id": "wooden_spoon",
+    "name": "나무 숟가락",
+    "rarity": "common",
+    "type": "weapon",
+    "effect": "숟가락으로 국물을 튕겨 적의 코를 맞추면 적이 재채기를 한다.",
+    "power": 8,
+    "price": 40
+  },
+  {
+    "id": "cold_noodles",
+    "name": "냉면 한 그릇",
+    "rarity": "common",
+    "type": "consumable",
+    "effect": "후루룩 먹으면 머리가 시려서 적이 날아오는 공격이 천천히 보인다.",
+    "power": 15,
+    "price": 80
+  },
+  {
+    "id": "bubble_turtle",
+    "name": "비눗방울 거북이",
+    "rarity": "common",
+    "type": "pet",
+    "effect": "적 발밑에 비눗방울을 만들어서 적이 뻔뻔하게 굴러다닌다.",
+    "power": 10,
+    "price": 70
+  },
+  {
+    "id": "homework_shield",
+    "name": "숙제 방패",
+    "rarity": "common",
+    "type": "armor",
+    "effect": "숙제를 내보이면 적이 부끄러워서 한판은 공격을 참는다.",
+    "power": 18,
+    "price": 100
+  },
+  {
+    "id": "burp_gum",
+    "name": "트림 풍선껌",
+    "rarity": "common",
+    "type": "consumable",
+    "effect": "뜯을 때 나오는 큰 트림 바람이 적을 뒤로 밀어낸다.",
+    "power": 14,
+    "price": 50
+  },
+  {
+    "id": "sock_puppy",
+    "name": "양말 강아지",
+    "rarity": "common",
+    "type": "pet",
+    "effect": "골골거리면서 적 옆에 누워서 적을 잠들게 만든다.",
+    "power": 11,
+    "price": 65
+  },
+  {
+    "id": "pool_noodle",
+    "name": "수영장 튜브",
+    "rarity": "common",
+    "type": "weapon",
+    "effect": "튜브로 적을 툭 치면 적이 풍선처럼 하늘로 떠난다.",
+    "power": 9,
+    "price": 45
+  },
+  {
+    "id": "cat_guitar",
+    "name": "고양이 기타",
+    "rarity": "rare",
+    "type": "weapon",
+    "effect": "현을 튕기면 야옹 소리가 폭발해서 적의 귀를 아프게 한다.",
+    "power": 30,
+    "price": 300
+  },
+  {
+    "id": "lava_sneakers",
+    "name": "마그마 스니커즈",
+    "rarity": "rare",
+    "type": "armor",
+    "effect": "걸을 때마다 발자국에 용암이 생겨서 밟은 적이 화상 입는다.",
+    "power": 35,
+    "price": 450
+  },
+  {
+    "id": "giant_gummy",
+    "name": "거대 젤리사탕",
+    "rarity": "rare",
+    "type": "consumable",
+    "effect": "먹으면 몸이 말랑말랑해져서 적의 공격이 퍽 튕겨 나온다.",
+    "power": 28,
+    "price": 250
+  },
+  {
+    "id": "rocket_backpack",
+    "name": "로켓 배낭",
+    "rarity": "rare",
+    "type": "armor",
+    "effect": "배낭에서 불을 뿜어 위험할 때 순식간에 적 뒤로 날아간다.",
+    "power": 32,
+    "price": 400
+  },
+  {
+    "id": "ninja_hamster",
+    "name": "닌자 햄스터",
+    "rarity": "rare",
+    "type": "pet",
+    "effect": "몰래 적 뒤로가서 신발끈을 풀어서 적을 퍽 넘어뜨린다.",
+    "power": 33,
+    "price": 420
+  },
+  {
+    "id": "balloon_sword",
+    "name": "풍선 검",
+    "rarity": "rare",
+    "type": "weapon",
+    "effect": "베면 빵 소리가 쩌렁쩌렁해서 적이 겁먹고 도망친다.",
+    "power": 26,
+    "price": 280
+  },
+  {
+    "id": "dinosaur_glove",
+    "name": "공룡 장갑",
+    "rarity": "epic",
+    "type": "weapon",
+    "effect": "쓴 손을 공룡 입처럼 쫙 벌려서 적을 한입에 삼켜버린다.",
+    "power": 55,
+    "price": 1200
+  },
+  {
+    "id": "moon_boots",
+    "name": "달 신발",
+    "rarity": "epic",
+    "type": "armor",
+    "effect": "신으면 중력이 사라져서 적 사이를 둥둥 떠다니며 피할 수 있다.",
+    "power": 60,
+    "price": 1500
+  },
+  {
+    "id": "dragon_hamster",
+    "name": "드래곤 햄스터",
+    "rarity": "epic",
+    "type": "pet",
+    "effect": "꼬리로 불을 뿜어 적을 태우면서 내 간식도 지킨다.",
+    "power": 58,
+    "price": 1300
+  },
+  {
+    "id": "magic_lunchbox",
+    "name": "무한 도시락",
+    "rarity": "epic",
+    "type": "consumable",
+    "effect": "뚜껑을 열면 제일 먹고 싶은 음식이 나와서 체력이 가득 찬다.",
+    "power": 52,
+    "price": 1100
+  },
+  {
+    "id": "rainbow_turkey",
+    "name": "무지개 칠면조",
+    "rarity": "legendary",
+    "type": "pet",
+    "effect": "날개짓마다 무지개 폭수가 생겨서 적을 활짝 웃기게 만든다.",
+    "power": 95,
+    "price": 4800
+  },
+  {
+    "id": "universe_spork",
+    "name": "우주 포크",
+    "rarity": "legendary",
+    "type": "weapon",
+    "effect": "적들을 푹푹 찍으면 별조각으로 바뀌어서 화면에서 사라진다.",
+    "power": 90,
+    "price": 3000
+  }
+]

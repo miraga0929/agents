@@ -1,0 +1,182 @@
+[
+  {
+    "id": "flying_sock",
+    "name": "날아다니는 양말",
+    "rarity": "common",
+    "type": "armor",
+    "effect": "신으면 점프가 두 배가 되고 적의 코에 양말을 던져 코골게 만든다.",
+    "power": 5,
+    "price": 30
+  },
+  {
+    "id": "banana_peel_cannon",
+    "name": "바나나 껍질 대포",
+    "rarity": "common",
+    "type": "weapon",
+    "effect": "바나나 껍질을 발사해 적이 미끄러져 넘어지고 웃음소리를 내게 한다.",
+    "power": 8,
+    "price": 60
+  },
+  {
+    "id": "spicy_noodle_sip",
+    "name": "매운 라면 한 입",
+    "rarity": "common",
+    "type": "consumable",
+    "effect": "매운 국물을 마시면 화끈한 숨을 뿜어 앞의 적을 매운 면 요리로 만든다.",
+    "power": 13,
+    "price": 45
+  },
+  {
+    "id": "toy_hammer",
+    "name": "장난감 망치",
+    "rarity": "common",
+    "type": "weapon",
+    "effect": "통통 치면 적이 풍선처럼 부풀어 뽀득 터진다.",
+    "power": 10,
+    "price": 55
+  },
+  {
+    "id": "paper_shield",
+    "name": "종이 방패",
+    "rarity": "common",
+    "type": "armor",
+    "effect": "종이 방패를 흔들면 적이 놀라서 한 번만 공격을 당한다.",
+    "power": 6,
+    "price": 25
+  },
+  {
+    "id": "frog_doll",
+    "name": "개구리 인형",
+    "rarity": "common",
+    "type": "pet",
+    "effect": "개구리 인형이 적을 보고 개구리 소리를 질러 적의 귀를 아프게 한다.",
+    "power": 9,
+    "price": 40
+  },
+  {
+    "id": "bread_hat",
+    "name": "식빵 모자",
+    "rarity": "common",
+    "type": "armor",
+    "effect": "식빵 모자를 쓰면 적이 배고파져서 공격을 잊어버린다.",
+    "power": 4,
+    "price": 20
+  },
+  {
+    "id": "water_balloon_pack",
+    "name": "물풍선 세 자루",
+    "rarity": "common",
+    "type": "consumable",
+    "effect": "물풍선을 던지면 맞은 적이 흠뻑 젖어 걸음이 느려진다.",
+    "power": 11,
+    "price": 35
+  },
+  {
+    "id": "giant_salmon_sword",
+    "name": "연어 대검",
+    "rarity": "rare",
+    "type": "weapon",
+    "effect": "커다란 연어로 베면 비늘이 적에게 튀어 적이 반짝여서 공격을 놓친다.",
+    "power": 32,
+    "price": 300
+  },
+  {
+    "id": "bubble_bath_armor",
+    "name": "거품 목욕 갑옷",
+    "rarity": "rare",
+    "type": "armor",
+    "effect": "공격받을 때마다 거품이 잔뜩 나와 적이 미끄러져 쓰러진다.",
+    "power": 30,
+    "price": 280
+  },
+  {
+    "id": "honey_jar_bomb",
+    "name": "꿀단지 폭탄",
+    "rarity": "rare",
+    "type": "consumable",
+    "effect": "꿀단지를 깨뜨리면 끈적한 바다가 생기고 적이 한자리에 붙잡힌다.",
+    "power": 36,
+    "price": 400
+  },
+  {
+    "id": "robot_puppy",
+    "name": "로봇 강아지",
+    "rarity": "rare",
+    "type": "pet",
+    "effect": "로봇 강아지가 적 다리를 쪼개고 꼬리를 흔들려 적을 헷갈리게 한다.",
+    "power": 28,
+    "price": 260
+  },
+  {
+    "id": "paper_airplane_bow",
+    "name": "종이비행기 활",
+    "rarity": "rare",
+    "type": "weapon",
+    "effect": "종이비행기를 쏘면 비행기가 적을 두 번 감아 돌다 부서진다.",
+    "power": 34,
+    "price": 350
+  },
+  {
+    "id": "bedtime_song_can",
+    "name": "자장가 캔",
+    "rarity": "rare",
+    "type": "consumable",
+    "effect": "캔을 열면 자장가가 흐르고 적들이 코골이를 하며 잠든다.",
+    "power": 33,
+    "price": 330
+  },
+  {
+    "id": "rubber_duck_submarine",
+    "name": "고무오리 잠수함",
+    "rarity": "epic",
+    "type": "pet",
+    "effect": "고무오리 잠수함이 적을 물어서 어디론가 끌고가 벽에 처박는다.",
+    "power": 58,
+    "price": 950
+  },
+  {
+    "id": "rainbow_laser_sword",
+    "name": "무지개 레이저 검",
+    "rarity": "epic",
+    "type": "weapon",
+    "effect": "베면 무지개 빛줄기가 적을 스쳐 적들이 기분이 좋아져 싸움을 멈춘다.",
+    "power": 62,
+    "price": 1200
+  },
+  {
+    "id": "teflon_suit",
+    "name": "티렉스 갑옷",
+    "rarity": "epic",
+    "type": "armor",
+    "effect": "어떤 공격도 튕겨 나가는 매끈한 갑옷이 적 자신을 맞히게 만든다.",
+    "power": 65,
+    "price": 1350
+  },
+  {
+    "id": "volcano_soda",
+    "name": "용암 소다",
+    "rarity": "epic",
+    "type": "consumable",
+    "effect": "마시면 입 안이 화산이 되어 숨을 쉴 때마다 용암이 적에게 뿌려진다.",
+    "power": 68,
+    "price": 1400
+  },
+  {
+    "id": "baby_dragon_king",
+    "name": "아기 용 왕",
+    "rarity": "legendary",
+    "type": "pet",
+    "effect": "아기 용이 하품하면 거대한 불기둥이 치솟아 화면 속 적이 전부 타버린다.",
+    "power": 92,
+    "price": 2500
+  },
+  {
+    "id": "galaxy_sweet_potato_blade",
+    "name": "은하 고구마 대검",
+    "rarity": "legendary",
+    "type": "weapon",
+    "effect": "검을 휘두르면 별똥별 고구마가 떨어져 적 전체를 후루룩 삼켜버린다.",
+    "power": 98,
+    "price": 4200
+  }
+]

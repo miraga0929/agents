@@ -1,0 +1,23 @@
+{
+  "description": "Qwen3.8-Flash-Next IQ3_S (Strata) + Hermes. GPU 2장과 RAM을 거의 다 쓰므로 단독 실행 (TimesFM 없음).",
+  "host": "127.0.0.1",
+  "llm": {
+    "backend": "strata",
+    "model_name": null,
+    "data_dir": "D:\\dev\\project_agents\\strata",
+    "family": "qwen",
+    "model": "iq3_s",
+    "model_dir": "D:\\dev\\project_agents\\models\\qwen3.8-flash-next-strata",
+    "gpus": "0,1",
+    "port": 8090,
+    "context": "64k",
+    "extra_args": [],
+    "health_timeout_sec": 900
+  },
+  "services": [],
+  "hermes": {
+    "launch": true,
+    "exe": "%LOCALAPPDATA%\\hermes\\hermes-agent\\apps\\desktop\\release\\win-unpacked\\Hermes.exe",
+    "config": "%LOCALAPPDATA%\\hermes\\config.yaml"
+  }
+}

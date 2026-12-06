@@ -1,0 +1,182 @@
+[
+  {
+    "id": "flying_sock",
+    "name": "날아다니는 양말",
+    "rarity": "common",
+    "type": "weapon",
+    "effect": "양말이 적을 때려서 짧은 시간 동안 빙글빙글 돌게 합니다.",
+    "power": 12,
+    "price": 25
+  },
+  {
+    "id": "banana_sword",
+    "name": "바나나 검",
+    "rarity": "common",
+    "type": "weapon",
+    "effect": "미끄러운 바나나로 적을 쳐서 잠시 미끄러지게 합니다.",
+    "power": 18,
+    "price": 40
+  },
+  {
+    "id": "bubble_gun",
+    "name": "비누 방울 총",
+    "rarity": "common",
+    "type": "weapon",
+    "effect": "비누 방울을 쏘아 적을 부드럽게 감쌉니다.",
+    "power": 15,
+    "price": 30
+  },
+  {
+    "id": "cardboard_armor",
+    "name": "박스 갑옷",
+    "rarity": "common",
+    "type": "armor",
+    "effect": "종이 박스로 몸을 감싸 작은 공격을 막아줍니다.",
+    "power": 14,
+    "price": 35
+  },
+  {
+    "id": "pajama_armor",
+    "name": "잠옷 갑옷",
+    "rarity": "common",
+    "type": "armor",
+    "effect": "편안한 잠옷을 입어 피로가 덜 쌓입니다.",
+    "power": 16,
+    "price": 45
+  },
+  {
+    "id": "magic_eraser",
+    "name": "마법의 지우개",
+    "rarity": "common",
+    "type": "consumable",
+    "effect": "적의 공격 효과를 지워 한 번의 피해를 없앱니다.",
+    "power": 20,
+    "price": 50
+  },
+  {
+    "id": "sleepy_gummy",
+    "name": "졸린 젤리",
+    "rarity": "common",
+    "type": "consumable",
+    "effect": "젤리를 먹으면 잠시 잠들어 짧은 시간 무적이 됩니다.",
+    "power": 24,
+    "price": 60
+  },
+  {
+    "id": "sock_bird",
+    "name": "양말 새",
+    "rarity": "common",
+    "type": "pet",
+    "effect": "양말 새가 날아다니며 작은 돌을 물어 적을 방해합니다.",
+    "power": 10,
+    "price": 20
+  },
+  {
+    "id": "spaghetti_whip",
+    "name": "스파게티 채찍",
+    "rarity": "rare",
+    "type": "weapon",
+    "effect": "미끄러운 스파게티로 적을 휘감아 움직임을 늦춥니다.",
+    "power": 35,
+    "price": 120
+  },
+  {
+    "id": "pencil_laser",
+    "name": "연필 레이저",
+    "rarity": "rare",
+    "type": "weapon",
+    "effect": "연필 끝에서 레이저를 쏴서 적을 깨끗하게 지웁니다.",
+    "power": 42,
+    "price": 180
+  },
+  {
+    "id": "raincloud_hat",
+    "name": "비구름 모자",
+    "rarity": "rare",
+    "type": "armor",
+    "effect": "머리 위 비구름이 내려앉아 적에게 빗방울을 떨어뜨립니다.",
+    "power": 38,
+    "price": 150
+  },
+  {
+    "id": "rocket_candy",
+    "name": "로켓 사탕",
+    "rarity": "rare",
+    "type": "consumable",
+    "effect": "사탕을 먹으면 발밑에 로켓이 붙어 빠르게 이동합니다.",
+    "power": 45,
+    "price": 220
+  },
+  {
+    "id": "laugh_candy",
+    "name": "웃음 사탕",
+    "rarity": "rare",
+    "type": "consumable",
+    "effect": "사탕을 먹으면 주변 적들이 웃느라 잠시 멈춥니다.",
+    "power": 40,
+    "price": 200
+  },
+  {
+    "id": "pencil_mouse",
+    "name": "연필 생쥐",
+    "rarity": "rare",
+    "type": "pet",
+    "effect": "연필 생쥐가 적의 발밑에 지우개를 던져 미끄러지게 합니다.",
+    "power": 33,
+    "price": 110
+  },
+  {
+    "id": "cheese_catapult",
+    "name": "치즈 대포",
+    "rarity": "epic",
+    "type": "weapon",
+    "effect": "치즈를 발사해 적을 쏘고 바닥에 미끄러운 치즈 자국을 남깁니다.",
+    "power": 65,
+    "price": 400
+  },
+  {
+    "id": "rainbow_cape",
+    "name": "무지개 망토",
+    "rarity": "epic",
+    "type": "armor",
+    "effect": "무지개 빛 망토가 공격을 튕겨내고 주변을 밝힙니다.",
+    "power": 70,
+    "price": 550
+  },
+  {
+    "id": "bubble_tea",
+    "name": "버블티",
+    "rarity": "epic",
+    "type": "consumable",
+    "effect": "버블티를 마시면 버블이 몸을 감싸 두 번의 공격을 막아줍니다.",
+    "power": 75,
+    "price": 700
+  },
+  {
+    "id": "robot_duck",
+    "name": "로봇 오리",
+    "rarity": "epic",
+    "type": "pet",
+    "effect": "로봇 오리가 물방울 레이저를 쏴서 적을 씻어냅니다.",
+    "power": 60,
+    "price": 450
+  },
+  {
+    "id": "rubber_chicken",
+    "name": "고무 오리",
+    "rarity": "legendary",
+    "type": "weapon",
+    "effect": "고무 오리를 던지면 큰 폭음이 울리며 모든 적을 잠시 얼립니다.",
+    "power": 92,
+    "price": 2500
+  },
+  {
+    "id": "cloud_cat",
+    "name": "구름 고양이",
+    "rarity": "legendary",
+    "type": "pet",
+    "effect": "구름 고양이가 하늘을 날며 비를 내리고 번개로 적을 감전시킵니다.",
+    "power": 98,
+    "price": 3200
+  }
+]

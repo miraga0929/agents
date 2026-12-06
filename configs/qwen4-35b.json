@@ -1,0 +1,23 @@
+{
+  "description": "Qwen4-35B-A3B Q4_K_M (ggml-org, llama.cpp b13026). 게임 개발 보조용. Hermes 는 띄우지 않는다 (D5: 역할 범위는 비교 테스트 후 결정).",
+  "_note": "모델은 3개 분할 파일(00001~00003)이며 llama-server 에는 첫 파일만 넘기면 나머지를 자동으로 읽는다. 기존 bin\\llama.cpp (b10834) 는 Qwen4 를 지원하지 않으므로 별도 폴더의 b13026 을 쓴다. 출처·SHA256 은 docs\\qwen4_install_plan_20261207.md 참고.",
+  "host": "127.0.0.1",
+  "llm": {
+    "backend": "llama",
+    "model_name": "qwen4-35b-a3b",
+    "server_exe": "D:\\dev\\project_agents\\bin\\llama.cpp-b13026\\llama-server.exe",
+    "log_dir": "D:\\dev\\project_agents\\bin\\llama.cpp-b13026",
+    "model_path": "D:\\dev\\project_agents\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+    "port": 8080,
+    "context": 65536,
+    "ngl": 999,
+    "extra_args": [],
+    "health_timeout_sec": 300
+  },
+  "services": [],
+  "hermes": {
+    "launch": false,
+    "exe": "%LOCALAPPDATA%\\hermes\\hermes-agent\\apps\\desktop\\release\\win-unpacked\\Hermes.exe",
+    "config": "%LOCALAPPDATA%\\hermes\\config.yaml"
+  }
+}

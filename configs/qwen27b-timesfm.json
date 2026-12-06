@@ -1,0 +1,36 @@
+{
+  "description": "Qwen3.8-27B (llama.cpp) + TimesFM-3.0 + Hermes. 기존 start-agent.ps1 의 기본 구성.",
+  "host": "127.0.0.1",
+  "llm": {
+    "backend": "llama",
+    "model_name": "qwen3.8-27b",
+    "server_exe": "D:\\dev\\project_agents\\bin\\llama.cpp\\llama-server.exe",
+    "log_dir": "D:\\dev\\project_agents\\bin\\llama.cpp",
+    "model_path": "D:\\dev\\project_agents\\models\\qwen3.8-27b\\Qwen3.8-27B-UD-Q4_K_XL.gguf",
+    "port": 8080,
+    "context": 65536,
+    "ngl": 999,
+    "extra_args": [],
+    "health_timeout_sec": 180
+  },
+  "services": [
+    {
+      "name": "timesfm",
+      "kind": "uvicorn",
+      "enabled": true,
+      "python": "C:\\Users\\paul7\\.conda\\envs\\agents\\python.exe",
+      "module": "timesfm_server:app",
+      "workdir": "D:\\dev\\project_agents\\agents\\services",
+      "port": 8081,
+      "health_path": "/health",
+      "health_mode": "status",
+      "health_timeout_sec": 180,
+      "env": { "TIMESFM_MODEL_PATH": "D:\\dev\\project_agents\\models\\timesfm-3.0" }
+    }
+  ],
+  "hermes": {
+    "launch": true,
+    "exe": "%LOCALAPPDATA%\\hermes\\hermes-agent\\apps\\desktop\\release\\win-unpacked\\Hermes.exe",
+    "config": "%LOCALAPPDATA%\\hermes\\config.yaml"
+  }
+}

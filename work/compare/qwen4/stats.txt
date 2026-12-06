@@ -1,0 +1,5 @@
+[qwen4] 2026-12-06T21:05:29  settings: thinking=on temperature=0.7 max_tokens=32768
+t1 exit=0 [ask-local] finish=stop  total=45s  prompt_tokens=4  gen_tokens=4282  gen_speed=96.3tok/s  thinking_chars=5172  saved=D:\dev\project_agents\agents\work\compare\qwen4\t1.json (3856 chars)  json_valid=True
+t2 exit=0 [ask-local] finish=stop  total=20.3s  prompt_tokens=319  gen_tokens=1979  gen_speed=99tok/s  thinking_chars=2418  saved=D:\dev\project_agents\agents\work\compare\qwen4\t2.json (1383 chars)  json_valid=True
+t3 exit=0 [ask-local] finish=stop  total=13.6s  prompt_tokens=282  gen_tokens=1318  gen_speed=99.2tok/s  thinking_chars=1173  saved=D:\dev\project_agents\agents\work\compare\qwen4\t3.md (2835 chars)
+t4 exit=0 [ask-local] finish=stop  total=40s  prompt_tokens=254  gen_tokens=3852  gen_speed=97.1tok/s  thinking_chars=7249  saved=D:\dev\project_agents\agents\work\compare\qwen4\t4.json (274 chars)  json_valid=True
