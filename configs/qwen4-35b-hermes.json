@@ -1,0 +1,23 @@
+{
+  "description": "Qwen4-35B-A3B Q4_K_M (ggml-org, llama.cpp b13026) + Hermes. Hermes 를 Qwen4 로 쓰는 구성 (도구 호출은 시험 단계).",
+  "_note": "qwen4-35b 와 같은 서버 설정에 Hermes 실행만 추가한 구성. 시작하면 Hermes 의 model.base_url / model.default 가 qwen4-35b-a3b @ 127.0.0.1:8080/v1 로 바뀐다. 27B 로 돌아가려면 qwen27b 를 시작하면 된다. 이미 떠 있는 Hermes 앱은 완전히 종료했다 다시 실행해야 모델 변경이 반영된다.",
+  "host": "127.0.0.1",
+  "llm": {
+    "backend": "llama",
+    "model_name": "qwen4-35b-a3b",
+    "server_exe": "D:\\dev\\project_agents\\bin\\llama.cpp-b13026\\llama-server.exe",
+    "log_dir": "D:\\dev\\project_agents\\bin\\llama.cpp-b13026",
+    "model_path": "D:\\dev\\project_agents\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+    "port": 8080,
+    "context": 65536,
+    "ngl": 999,
+    "extra_args": [],
+    "health_timeout_sec": 300
+  },
+  "services": [],
+  "hermes": {
+    "launch": true,
+    "exe": "%LOCALAPPDATA%\\hermes\\hermes-agent\\apps\\desktop\\release\\win-unpacked\\Hermes.exe",
+    "config": "%LOCALAPPDATA%\\hermes\\config.yaml"
+  }
+}

@@ -17,6 +17,7 @@ description: 로컬 AI 에이전트 스택(llama.cpp Qwen3.8-27B, llama.cpp Qwen
 | 27B + 시계열 예측 / 주가 분석 | `qwen27b-timesfm` (스크립트 기본값) | llama.cpp 27B + TimesFM-3.0 + Hermes | 8080, 8081 |
 | Flash-Next / 빠른 모델 | `qwen-flash` | Strata Qwen3.8-Flash-Next IQ3_S + Hermes | 8090 |
 | Qwen4 / 게임 개발 보조 / `qwen4-local` 서브에이전트용 | `qwen4-35b` | llama.cpp(b13026) Qwen4-35B-A3B Q4_K_M 단독 (Hermes 없음) | 8080 |
+| Hermes 를 Qwen4 로 | `qwen4-35b-hermes` | `qwen4-35b` 와 같은 서버 + Hermes (Qwen4 로 도구 호출은 시험 단계) | 8080 |
 | ComfyUI / 이미지 생성 / 영상 생성 (Qwen-Image, Wan 2.2 모두) | `comfyui` | ComfyUI 단독 | 8188 |
 
 목록은 항상 `-List` 로 다시 확인한다 (config 가 추가됐을 수 있다).
@@ -102,11 +103,13 @@ description: 로컬 AI 에이전트 스택(llama.cpp Qwen3.8-27B, llama.cpp Qwen
 ## 5. 알아둘 것
 
 - **GPU 배타성**: llama.cpp / Strata / ComfyUI 는 동시에 못 쓴다. config 전환 = 이전 것 종료 + 새 것 시작.
+- **8080 을 쓰는 config 끼리 전환할 때는 먼저 `stop-agent.ps1` 을 실행한다.** `start-agent.ps1` 은 8080 에 건강한 llama-server 가 있으면 **어떤 모델인지 확인하지 않고 재사용한다** (`-Plan` 에도 "종료 대상 없음"으로 나온다). 예: 27B 가 떠 있는 상태에서 `qwen4-35b-hermes` 를 시작하면 27B 가 그대로 남고 Hermes 설정만 qwen4 로 바뀐다. 전환 후 `/props` 의 `model_path` 로 실제 모델을 확인한다. (2026-12-06 발견, 스크립트 수정 전까지의 규칙)
 - **ComfyUI 는 GPU 한 장(cuda:0)만** 쓴다.
 - **라이선스**: Qwen-Image-2.1 은 `qwen-research`(연구/평가 목적만, 상업 이용 불가). Wan 2.2·Qwen3.8-27B 는 Apache-2.0, Qwen3.8-Flash-Next 는 `qwen-community-1.0`(내부 사용은 제약 적음). 수익화·외부 제공이 걸린 요청이면 사용자에게 먼저 알린다.
 - **Hermes 앱은 `explorer.exe` 를 거쳐 실행된다.** VS Code 같은 Electron 앱 안의 셸에서 `Hermes.exe` 를 직접 실행하면 상속된 환경 때문에 곧바로 종료 코드 0 으로 끝나고 프로세스가 남지 않는다. 직접 `Start-Process Hermes.exe` 하지 않는다.
 - **27B 컨텍스트 한도**: 과거 Hermes 로그에 `request (73804 tokens) exceeds the available context size (65536)` 오류가 있었다. 긴 작업에서 같은 오류가 나면 `qwen27b*.json` 의 `context` 를 올리는 것을 사용자와 상의한다 (VRAM/속도에 영향).
 - Hermes 모델 설정을 바꾼 뒤에는 이미 떠 있는 Hermes 앱을 **완전히 종료했다 다시 실행**해야 반영된다 (스크립트가 경고를 낸다).
+- **앱을 다시 열어도 기존 대화 세션은 그 세션을 만들 때의 모델을 계속 쓴다.** 모델을 바꾼 뒤에는 Hermes 에서 **새 세션**을 열어야 새 모델로 대화한다 (2026-12-06 확인: 27B → Qwen4 전환 후 기존 세션은 Qwen3.8, 새 세션은 Qwen4).
 - **프로젝트 규칙**(`.claude\CLAUDE.md`): 모델/버전/설치 방식처럼 선택지가 있는 결정은 혼자 정하지 말고 사용자에게 묻는다. config 값(모델·컨텍스트·포트) 변경이 필요하면 제안만 하고 확인받는다.
 
 ## 6. 로그 위치 (실패했을 때)
