@@ -132,7 +132,7 @@ MCP를 쓰는 게 아니라 **Hermes에 내장된 자체 스킬/툴 콜링 시�
 
 ## 5. Qwen4-35B-A3B 도입 — ✅ 설치 완료 (2026-12-06, 예정보다 하루 앞당김), 비교 테스트는 진행 중
 
-- **설치 결과**: `ggml-org` Q4_K_M(SHA256 확인) + llama.cpp b13026(별도 폴더) + config `qwen4-35b`. 준비 21초, 생성 약 98 tok/s(Qwen3.8-27B 의 약 2.5배), 64K 컨텍스트 정상. Claude Code 서브에이전트 `qwen4-local` 로 연결, 게임 아이템 JSON 생성 테스트(T1) 통과. 상세는 [work_log_20261206.md](work_log_20261206.md).
+- **설치 결과**: `ggml-org` Q4_K_M(SHA256 확인) + llama.cpp b13026(별도 폴더) + config `qwen4-35b`. 준비 21초, 생성 약 98 tok/s(Qwen3.8-27B 의 약 2.5배), 64K 컨텍스트 정상. Claude Code 서브에이전트 `qwen4-local` 로 연결, 게임 아이템 JSON 생성 테스트(T1) 통과. 상세는 [work_log_20261206_0000.md](work_log_20261206_0000.md).
 - **남은 일**: Qwen3.8-27B 와 T1~T4 비교 → 역할 범위(D5) 결정, CPU 쪽에 남은 모델 약 11G 원인 확인, `--api-key` 적용 여부 결정.
 
 - 게임 개발 보조 모델 후보로 Qwen3.8-27B, Inkling 2 Mini, Qwen4-35B-A3B 를 비교한 결과 Qwen4-35B-A3B 를 설치해 시험하기로 함 (2026-12-06). Inkling 2 Mini 는 제외.
@@ -149,6 +149,6 @@ MCP를 쓰는 게 아니라 **Hermes에 내장된 자체 스킬/툴 콜링 시�
 6. ⬜ TimesFM 호출용 Hermes 스킬(`SKILL.md`) 작성 및 등록 — **다음에 진행**
 7. ⬜ 뉴스/공시 스크래핑 도구 연동 (정성적 분석용)
 8. ⬜ 실제 종목 데이터로 end-to-end 리포트 생성 테스트
-9. 🔶 Qwen4-35B-A3B 설치 ✅ (2026-12-06) / Qwen3.8-27B 와 비교 테스트 ⬜ — [qwen4_install_plan_20261207.md](qwen4_install_plan_20261207.md), [work_log_20261206.md](work_log_20261206.md)
+9. 🔶 Qwen4-35B-A3B 설치 ✅ (2026-12-06) / Qwen3.8-27B 와 비교 테스트 ⬜ — [qwen4_install_plan_20261207.md](qwen4_install_plan_20261207.md), [work_log_20261206_0000.md](work_log_20261206_0000.md)
 
-작업 상세 기록은 [work_log_20260907.md](work_log_20260907.md) 참고.
+작업 상세 기록은 [work_log_20260907_0000.md](work_log_20260907_0000.md) 참고.

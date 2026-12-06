@@ -2,16 +2,32 @@
 
 ## 프로젝트 목적
 
-`llama.cpp`와 Hermes Agent를 이용해 로컬 환경에서 동작하는 개인용(personal) AI 에이전트 시스템을 구축한다. 최종 목적은 주가 분석을 비롯한 시계열 데이터 분석 자동화이며, 상세 설계는 `D:\dev\vaults\05_Develop_AI_Agents\01_SetupAIAgents\00_Design.md`에 있다.
+로컬 GPU에서 도는 모델과 Claude를 서브에이전트로 묶고, Claude가 이들을 지휘(오케스트레이션)해 **게임과 이미지·영상을 만들어 보는 것**이 목표다.
 
-핵심 아키텍처 (설계서 요약):
-- **하드웨어**: RTX 3090 듀얼 (VRAM 48GB), System RAM 60GB. LM Studio 등 GUI 툴 배제, `llama.cpp`(`llama-server`) + Python 기반 제어.
-- **메인 LLM**: Qwen3.8-27B (GGUF 양자화) — 추론/에이전트 코어, 최대 256k 컨텍스트.
-- **시계열 예측 엔진**: TimesFM-3.0 (`google/timesfm-3.0-pytorch`, ~330M) — 주가/환율/금리 등 다변량 수치 예측.
-- **파이프라인**: TimesFM(정량적 추세 예측) + Qwen3.8-27B(뉴스/공시 기반 정성적 감성 분석) → Hermes Agent가 종합해 최종 리포트 작성.
-- **에이전트 프레임워크**: Hermes Agent (Nous Research, MIT license) — 지속 메모리(`~/.hermes/` SQLite), 자동 스킬 생성(`SKILL.md`), 툴 콜링(TimesFM 실행 함수·웹 스크래핑 등록).
+### 단계
 
-작업 시 이 설계서를 기준선으로 삼되, 설계서 자체가 업데이트되면 그 내용을 우선한다.
+1. ✅ **로컬 에이전트 기반**: `llama.cpp`(`llama-server`)와 Hermes Agent로 로컬 LLM을 돌린다. Hermes는 Qwen3.8-27B로 동작한다. 처음 설계(`D:\dev\vaults\05_Develop_AI_Agents\01_SetupAIAgents\00_Design.md`)는 주가 같은 시계열 분석이 목적이었고, TimesFM 서버(config `qwen27b-timesfm`)도 이때 만들었다. 이 시계열 부분은 지금의 주 목표가 아니다.
+2. ✅ **로컬 모델 서브에이전트**: Claude Code 서브에이전트가 로컬 모델에 일을 맡긴다. 현재는 `qwen4-local`(Qwen4-35B-A3B, `127.0.0.1:8080`, `scripts\ask-local.ps1`)이 있다. 서버 확인, 호출, 결과 검증, 새 모델 추가 절차는 `local-llm-subagents` 스킬에 있다. 남은 개선 과제(CPU 쪽 약 11G 원인, `--api-key`)는 `docs\work_log_20261206_0000.md`에 있다.
+3. ⬜ **오케스트레이션으로 만들기**: Claude 메인 세션이 계획을 세우고 일을 나눠 서브에이전트에 맡긴 뒤, 결과를 모아 게임과 이미지·영상을 만든다. 이미지·영상은 ComfyUI(Qwen Image, Wan 2.2, config `comfyui`)로 만든다.
+### 역할 분담
+
+- **Claude 메인 세션**: 계획, 설계, 판단, 최종 글(한국어 대사와 설명), 결과 검증.
+- **`qwen4-local`**: 정해진 형식의 대량 생성(게임 데이터 JSON 등), 아이디어 묶음, 작고 독립적인 코드.
+- **`gemini-research`**: 가끔 하는 조사와 아이디어 검토. 프롬프트가 PC 밖으로 나가므로 개인정보나 비공개 코드는 넣지 않는다.
+- **ComfyUI**: 이미지·영상 생성.
+
+### 환경
+
+- RTX 3090 두 장(VRAM 48GB), 시스템 RAM 60GB. LM Studio 같은 GUI 툴은 쓰지 않고, `llama.cpp`와 스크립트로 제어한다.
+- 구성을 띄우고 끄는 일은 `local-agent` 스킬과 `scripts\start-agent.ps1`, `scripts\stop-agent.ps1`, `configs\*.json`으로 한다.
+- GPU 메모리가 한정돼 있어, 다른 GPU 스택(LLM 서버나 ComfyUI)이 이미 떠 있으면 새로 띄우기 전에 사용자에게 묻는다.
+- 진행 계획은 `docs\plan.md`에 있다.
+
+## 작업 기록과 인계
+
+- `HANDSOFF.md`(프로젝트 루트)는 지금 상태, 다음 할 일, 정할 것, 참고 문서를 담는 인계 문서다. 새 세션을 시작하면 먼저 읽는다.
+- 작업 기록은 `docs\work_log_<YYYYMMDD>_<HHMM>.md`에 남긴다.
+- 사용자가 "로그로 저장해줘", "정리해줘", "새로 만들어서 정리해줘"처럼 기록을 요청하면 `work-log` 스킬을 따른다. 그 날짜의 최신 로그를 갱신할지, 새 파일을 만들지, `HANDSOFF.md`를 어떻게 함께 고칠지가 그 스킬에 있다.
 
 ## 작업 방식 — 앞서서 혼자 처리하지 말 것
 

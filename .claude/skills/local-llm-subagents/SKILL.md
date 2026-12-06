@@ -80,7 +80,7 @@ Qwen4 서버는 VRAM 약 25G, 프로세스 RAM 약 25G 를 차지한다. 맡길 
 
 ## 8. 새 로컬 모델 서브에이전트 추가·교체
 
-프로젝트 규칙(`.claude\CLAUDE.md`)에 따라 모델·양자화·배포처 선택은 **사용자와 먼저 정하고**, 계획 문서를 만든 뒤 실행한다. 참고 사례: `docs\qwen4_install_plan_20261207.md`, `docs\work_log_20261206.md`.
+프로젝트 규칙(`.claude\CLAUDE.md`)에 따라 모델·양자화·배포처 선택은 **사용자와 먼저 정하고**, 계획 문서를 만든 뒤 실행한다. 참고 사례: `docs\qwen4_install_plan_20261207.md`, `docs\work_log_20261206_0000.md`.
 
 1. **보안**: 배포처 신뢰 순위(1순위 `ggml-org`, 공식 원본은 `Qwen/` 등 제작사, 개인 계정·"Uncensored" 금지)를 지키고, 다운로드 후 SHA256 을 Hugging Face 값과 비교한다. llama.cpp 는 GitHub 공식 릴리스만, 서버는 `127.0.0.1` 만.
 2. **config**: `configs\<이름>.json` 추가 (`local-agent` 스킬 4절 형식). 새 아키텍처면 llama.cpp 새 빌드를 **별도 폴더**에 두고 `server_exe` 로 지정한다. Hermes 에 연결하지 않는 보조용이면 `hermes.launch: false`.
