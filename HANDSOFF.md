@@ -1,42 +1,43 @@
 # HANDSOFF — project_agents
 
-마지막 갱신: 2026-12-06 22:40 ([work_log_20261206_2240.md](docs/work_log_20261206_2240.md))
+마지막 갱신: 2026-12-06 23:28 ([work_log_20261206_2240.md](docs/work_log_20261206_2240.md))
 
 ## 지금 상태
 
-- 1단계(llama.cpp + Hermes) ✅, 2단계(로컬 모델 서브에이전트 `qwen4-local`) ✅, 3단계(오케스트레이션으로 게임·이미지·영상 만들기) ⬜ 시작 전.
-- git 루트가 `D:\dev\project_agents` 로 바뀌었다(`agents\` 폴더 없음). GitHub(`miraga0929/agents`)에 push 완료.
-- 작업 로그 파일명은 모두 `work_log_<YYYYMMDD>_<HHMM>.md` 형식이다(예전 로그는 `_0000`).
-- 마지막 확인 시점(22:40)에 llama-server(Qwen4, config `qwen4-35b`, 포트 8080)가 떠 있었다.
+- 1단계(llama.cpp + Hermes) ✅, 2단계(로컬 모델 서브에이전트 `qwen4-local`) ✅, 3단계(오케스트레이션으로 게임·이미지·영상 만들기) 🔶 첫 시험 시작.
+- 3단계 첫 시험: **Love2D 로 "화살표로 움직이는 사각형"(`games\hello-square-love2d\`)** 을 Claude 계획 + Qwen4 개발로 만드는 중. 계획은 로그 6절.
+- 23:28 기준 GPU 스택은 아무것도 떠 있지 않다. hello-square 개발을 위해 `qwen4-35b` 를 켤 예정.
+- Hermes 를 Qwen4 로 쓰는 config `qwen4-35b-hermes` 추가됨. Hermes 의 기본 모델은 아직 27B(`qwen27b`)로 본다.
 
 ## 최근 한 일
 
-- 저장소 구조 변경, 프로젝트 목적 변경, GameDevPlan 검토, 기록 규칙 추가 → [work_log_20261206_2240.md](docs/work_log_20261206_2240.md)
-- Qwen4-35B-A3B 설치, `qwen4-local` 연결, Qwen3.8-27B 와 비교 테스트 → [work_log_20261206_0000.md](docs/work_log_20261206_0000.md)
+- 스택 실행 점검, `qwen4-35b-hermes` 추가와 도구 호출 시험, 엔진 비교·결정 → [work_log_20261206_2240.md](docs/work_log_20261206_2240.md) 5~6절
+- 저장소 구조 변경, 프로젝트 목적 변경, GameDevPlan 검토, 기록 규칙 → 같은 로그 1~4절
+- Qwen4 설치와 비교 테스트 → [work_log_20261206_0000.md](docs/work_log_20261206_0000.md)
 
 ## 다음 할 일
 
+- [ ] hello-square (Love2D): Love2D 11.5 설치(`bin\love-11.5\`) → Claude 설계 → `qwen4-local` 이 `main.lua` 작성 → `--selftest` 검증 → 사용자가 직접 실행
 - [ ] `docs\plan.md` 를 새 목적(3단계) 기준으로 정리
-- [ ] 게임 저장소 만들기와 엔진 환경 준비 (아래 "정할 것" 결정 후, GameDevPlan 0단계)
 - [ ] `agent-progress` mod 가 옛 경로(`agents\status\progress.json`)를 쓰는지 확인
 - [ ] GitHub `pskills` 저장소 보관 처리, 문제 없으면 `D:\dev\_backup\project_agents_git_20261206\` 삭제
+- [ ] `local-agent` 스킬의 "ComfyUI 는 GPU 한 장(cuda:0)만" 문구 수정 (실제로는 두 장)
 - [ ] 개선 과제: Qwen4 의 CPU 쪽 약 11G 원인, `--api-key` 적용 여부
 
 ## 정할 것 (사용자 결정 필요)
 
-- 게임 코드를 어디에 둘까? 추천: 별도 저장소(예: `D:\dev\<게임이름>`), `project_agents` 는 모델 환경·서브에이전트·스킬만.
-- 엔진: Phaser + TypeScript 와 Love2D 중 무엇? 추천: Phaser (AI 가 잘 짜는 언어, 브라우저 링크로 아이들에게 바로 테스트).
+- 본격 작업의 게임 저장소 위치와 엔진. 시험은 `games\` + Love2D. 사용자는 Godot(C#)을 선호. Godot C# 은 웹 내보내기 제약을 확인해야 함.
+- Hermes 메인 모델을 Qwen4 로 바꿀까? (새 세션에서 도구 작업을 써 본 뒤)
+- `start-agent.ps1` 이 8080 을 재사용하기 전에 모델 경로를 비교하도록 고칠까?
 - Wan 2.2 영상의 용도: 게임 예고편·홍보용인가, 게임과 별개 목표인가?
 - `GameDevPlan.md` 의 보조 개발 모델을 Qwen3.8 → Qwen4 로 고쳐도 되나? (vault 는 허락 없이 고치지 않음)
-- `.claude\CLAUDE.md` 에 남긴 "시계열 분석은 지금의 주 목표가 아니다" 표현을 유지할까, 완전히 뺄까?
+- `.claude\CLAUDE.md` 의 "시계열 분석은 지금의 주 목표가 아니다" 표현을 유지할까, 뺄까?
 
 ## 주의할 점
 
-- 오케스트레이션 원칙 (GameDevPlan 에서 가져옴):
-  - 구조와 데이터 형식은 Claude 한 곳에서만 정한다. 서브에이전트는 그 틀 안의 내용만 채우고, 같은 파일을 여러 모델이 번갈아 고치지 않게 한다.
-  - 서브에이전트 결과는 메인 세션이 검증한 뒤 반영하고 자주 커밋한다.
-  - 그림은 그림체를 먼저 고정하고(기준 이미지 또는 LoRA) 그 뒤에 대량으로 만든다.
-  - 어떤 결과물을 어느 모델로 만들었는지 기록해 둔다(스팀 AI 고지 대비, Claude 제안).
+- **8080 을 쓰는 config 끼리 전환할 때는 먼저 `stop-agent.ps1`.** `start-agent.ps1` 은 8080 에 떠 있는 서버를 모델 확인 없이 재사용한다. 전환 후 `/props` 의 `model_path` 를 확인한다.
+- Hermes 는 모델을 바꾼 뒤 **새 세션**을 열어야 새 모델로 대화한다. 기존 세션은 원래 모델을 계속 쓴다.
+- 오케스트레이션 원칙: 구조와 데이터 형식은 Claude 가 정하고 서브에이전트는 틀 안의 내용만 채운다. 결과는 메인 세션이 검증한 뒤 반영하고 자주 커밋한다. 그림은 그림체를 먼저 고정한다. 어떤 결과물을 어느 모델로 만들었는지 기록한다.
 - `docs\plan.md` 는 아직 시계열 분석 기준이라 "다음 단계"가 현재 목표와 다르다. 다음 할 일은 이 파일 기준으로 본다.
 - GPU 스택(LLM 서버, ComfyUI)이 이미 떠 있으면 새로 띄우기 전에 사용자에게 묻는다.
 - 커밋 메시지에 `Co-Authored-By` 줄을 넣지 않는다.

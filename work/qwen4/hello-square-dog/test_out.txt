@@ -1,0 +1,10 @@
+PASS require dog returns table
+PASS no new globals
+PASS dog.draw is function
+PASS draws 8 poses
+PASS color reset to white
+PASS line width reset to 1
+PASS rejects bad facing
+PASS rejects bad frame
+PASS transform stack balanced
+DOGTEST 9/9

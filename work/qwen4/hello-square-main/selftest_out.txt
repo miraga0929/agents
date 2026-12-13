@@ -1,0 +1,10 @@
+PASS no input
+PASS right 1s
+PASS left clamps
+PASS right clamps
+PASS up clamps
+PASS down clamps
+PASS diagonal 1s
+PASS readInput left+right
+PASS readInput up
+SELFTEST 9/9
