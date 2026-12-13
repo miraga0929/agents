@@ -18,6 +18,7 @@ description: 로컬 AI 에이전트 스택(llama.cpp Qwen3.8-27B, llama.cpp Qwen
 | Flash-Next / 빠른 모델 | `qwen-flash` | Strata Qwen3.8-Flash-Next IQ3_S + Hermes | 8090 |
 | Qwen4 / 게임 개발 보조 / `qwen4-local` 서브에이전트용 | `qwen4-35b` | llama.cpp(b13026) Qwen4-35B-A3B Q4_K_M 단독 (Hermes 없음) | 8080 |
 | Hermes 를 Qwen4 로 | `qwen4-35b-hermes` | `qwen4-35b` 와 같은 서버 + Hermes (Qwen4 로 도구 호출은 시험 단계) | 8080 |
+| Qwen4 + 시계열 예측 / TimesFM MCP | `qwen4-35b-hermes-timesfm` | `qwen4-35b` 와 같은 서버 + TimesFM-3.0(REST + MCP) + Hermes | 8080, 8081 |
 | ComfyUI / 이미지 생성 / 영상 생성 (Qwen-Image, Wan 2.2 모두) | `comfyui` | ComfyUI 단독 | 8188 |
 
 목록은 항상 `-List` 로 다시 확인한다 (config 가 추가됐을 수 있다).
@@ -46,7 +47,7 @@ description: 로컬 AI 에이전트 스택(llama.cpp Qwen3.8-27B, llama.cpp Qwen
    |---|---|
    | llama-server | `Invoke-RestMethod http://127.0.0.1:8080/health` → `{"status":"ok"}`, `/v1/chat/completions` 로 한 문장 생성 |
    | Strata | `Invoke-RestMethod http://127.0.0.1:8090/v1/models` (모델 ID `qwen3.8-flash-next-iq3_s`), chat completion 한 번 |
-   | TimesFM | `http://127.0.0.1:8081/health` |
+   | TimesFM | `http://127.0.0.1:8081/health`. MCP 는 `& "$env:LOCALAPPDATA\hermes\bin\hermes.exe" mcp test timesfm` → 도구 2개 |
    | ComfyUI | `http://127.0.0.1:8188/system_stats` (UI 는 브라우저에서 같은 주소) |
    | Hermes | `Get-Process Hermes` 에 프로세스가 있어야 한다 |
 
@@ -98,6 +99,7 @@ description: 로컬 AI 에이전트 스택(llama.cpp Qwen3.8-27B, llama.cpp Qwen
 - `qwen27b`, `qwen27b-timesfm`: `D:\dev\project_agents\bin\llama.cpp\llama-server.exe`, 모델 `models\qwen3.8-27b\Qwen3.8-27B-UD-Q4_K_XL.gguf`, 컨텍스트 64K. TimesFM 은 `envs\agents\python.exe` + `services\timesfm_server.py`, 모델 `models\timesfm-3.0`.
 - `qwen-flash`: Strata, 모델 `models\qwen3.8-flash-next-strata`. GPU 메모리와 RAM 을 거의 다 쓰므로(실측 GPU 22.7/24.6G, 23.5/24.6G, RAM 63/64G) **TimesFM 을 같이 띄우지 않는 단독 구성**이다.
 - `qwen4-35b`: **별도 폴더의 새 llama.cpp** `D:\dev\project_agents\bin\llama.cpp-b13026\llama-server.exe` (기존 b10834 는 Qwen4 미지원), 모델 `models\qwen4-35b-a3b\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf`(3개 분할, 첫 파일만 지정), 컨텍스트 64K. Hermes 를 띄우지 않고 Hermes 설정도 바꾸지 않는다. 로그는 `bin\llama.cpp-b13026\server.err.log`. 실측(2026-12-06): 준비 21초, 생성 약 98 tok/s, VRAM 약 13.8G + 11.5G, 프로세스 RAM 약 25G(모델 일부 약 11G 가 CPU 쪽에 있음, 원인 미확인). Claude Code 서브에이전트 `qwen4-local` 이 `scripts\ask-local.ps1` 로 이 서버를 쓴다.
+- `qwen4-35b-hermes-timesfm`: `qwen4-35b-hermes` 에 `qwen27b-timesfm` 의 timesfm 서비스를 더한 구성. 실측(2026-12-13): llama-server 24초, TimesFM 3초, TimesFM GPU 약 1.5G. Flash-Next 는 GPU·RAM 을 거의 다 써서 TimesFM 과 함께 띄우지 않는다.
 - `comfyui`: ComfyUI(`D:\dev\project_agents\comfyui`, conda env `comfyui`) 하나. Qwen-Image 든 Wan 2.2 든 모델은 UI 의 템플릿/드롭다운에서 고른다 (config 가 고르지 않는다). 결과물은 `comfyui\output`. "Wan 으로 돌려줘" / "Qwen Image 로 돌려줘"도 이 config 를 켜고 UI 주소를 알려주면 된다.
 
 ## 5. 알아둘 것
@@ -105,6 +107,7 @@ description: 로컬 AI 에이전트 스택(llama.cpp Qwen3.8-27B, llama.cpp Qwen
 - **GPU 배타성**: llama.cpp / Strata / ComfyUI 는 동시에 못 쓴다. config 전환 = 이전 것 종료 + 새 것 시작.
 - **8080 을 쓰는 config 끼리 전환할 때는 먼저 `stop-agent.ps1` 을 실행한다.** `start-agent.ps1` 은 8080 에 건강한 llama-server 가 있으면 **어떤 모델인지 확인하지 않고 재사용한다** (`-Plan` 에도 "종료 대상 없음"으로 나온다). 예: 27B 가 떠 있는 상태에서 `qwen4-35b-hermes` 를 시작하면 27B 가 그대로 남고 Hermes 설정만 qwen4 로 바뀐다. 전환 후 `/props` 의 `model_path` 로 실제 모델을 확인한다. (2026-12-06 발견, 스크립트 수정 전까지의 규칙)
 - **ComfyUI 는 GPU 한 장(cuda:0)만** 쓴다.
+- **TimesFM MCP**: TimesFM 서버(8081)가 REST `/predict` 와 함께 MCP `http://127.0.0.1:8081/mcp` 를 제공한다. 도구는 `forecast`(숫자 목록), `forecast_csv`(CSV 경로, `data\`·`work\` 아래만). Hermes 는 `config.yaml` 의 `mcp_servers.timesfm` 으로, Claude Code 는 프로젝트 `.mcp.json` 으로 연결한다. TimesFM 이 떠 있는 config(`qwen27b-timesfm`, `qwen4-35b-hermes-timesfm`)에서만 쓸 수 있다. Hermes 는 시작할 때 MCP 서버에 연결하므로 TimesFM 이 먼저 떠 있어야 한다 (config 는 이 순서로 띄운다). TimesFM 을 나중에 켰다면 Hermes 에서 `/reload-mcp` 를 쓴다 (Hermes 문서 기준, 직접 확인은 안 함). 상세: `docs\timesfm_mcp_plan_20261213.md`.
 - **라이선스**: Qwen-Image-2.1 은 `qwen-research`(연구/평가 목적만, 상업 이용 불가). Wan 2.2·Qwen3.8-27B 는 Apache-2.0, Qwen3.8-Flash-Next 는 `qwen-community-1.0`(내부 사용은 제약 적음). 수익화·외부 제공이 걸린 요청이면 사용자에게 먼저 알린다.
 - **Hermes 앱은 `explorer.exe` 를 거쳐 실행된다.** VS Code 같은 Electron 앱 안의 셸에서 `Hermes.exe` 를 직접 실행하면 상속된 환경 때문에 곧바로 종료 코드 0 으로 끝나고 프로세스가 남지 않는다. 직접 `Start-Process Hermes.exe` 하지 않는다.
 - **27B 컨텍스트 한도**: 과거 Hermes 로그에 `request (73804 tokens) exceeds the available context size (65536)` 오류가 있었다. 긴 작업에서 같은 오류가 나면 `qwen27b*.json` 의 `context` 를 올리는 것을 사용자와 상의한다 (VRAM/속도에 영향).

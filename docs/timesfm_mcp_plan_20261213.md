@@ -1,7 +1,7 @@
 # TimesFM MCP 계획 — 2026-12-13
 
 TimesFM-3.0 예측을 MCP 도구로 만들어 **Hermes(Qwen4)와 Claude Code 양쪽에서 같은 서버를 호출**하게 한다.
-상태: **1~3단계 완료 (서버 구현과 단독 시험). 4단계부터는 D4~D6 결정 대기**. 전체 계획은 [plan.md](plan.md), 현재 상태는 [HANDSOFF.md](../HANDSOFF.md) 참고.
+상태: **Hermes(Qwen4) 연동까지 완료. Claude Code 쪽 호출 시험만 남음** (2026-12-13). 전체 계획은 [plan.md](plan.md), 현재 상태는 [HANDSOFF.md](../HANDSOFF.md) 참고.
 
 ## 1. 왜 MCP 인가
 
@@ -117,10 +117,10 @@ MCP 는 새 모델이나 새 기능이 아니라 **도구를 부르는 공용 �
 | 1 | ✅ conda `agents` 에 `mcp` 설치 | import 성공, `pip check` 이상 없음 |
 | 2 | ✅ `timesfm_server.py` 에 도구 2개와 `/mcp` 추가 | `/health`, `/predict` 가 전과 같이 동작. MCP 클라이언트로 도구 목록 2개 확인 |
 | 3 | ✅ 도구 단독 시험 | 같은 입력으로 `/predict` 와 `forecast` 결과가 같음. `forecast_csv` 가 허용 폴더 밖 경로를 거부 |
-| 4 | config `qwen4-35b-hermes-timesfm` 추가 | `start-agent.ps1 -Plan` 으로 Qwen4 + TimesFM + Hermes 확인 |
-| 5 | Hermes·Claude 등록 | Hermes 새 세션과 Claude Code 에서 도구가 보임 |
-| 6 | 실제 시험 | Hermes(Qwen4)에게 자연어로 예측을 요청했을 때 도구를 스스로 호출. Claude 에서도 같은 CSV 로 같은 결과 |
-| 7 | 문서 | `local-agent` 스킬(config 표), `plan.md`, 작업 로그, `HANDSOFF.md` 갱신 |
+| 4 | ✅ config `qwen4-35b-hermes-timesfm` 추가 | `start-agent.ps1 -Plan` 으로 Qwen4 + TimesFM + Hermes 확인 |
+| 5 | ✅ Hermes·Claude 등록 | Hermes 에서 도구가 보임 (✅). Claude Code 는 `.mcp.json` 추가까지 (세션 재시작 후 확인 필요) |
+| 6 | 🔶 실제 시험 | Hermes(Qwen4)에게 자연어로 예측을 요청했을 때 도구를 스스로 호출 (✅). Claude 에서도 같은 CSV 로 같은 결과 (⬜) |
+| 7 | ✅ 문서 | `local-agent` 스킬(config 표), `plan.md`, `HANDSOFF.md` 갱신 |
 
 ### 2~3단계 결과 (2026-12-13)
 
@@ -133,7 +133,24 @@ MCP 는 새 모델이나 새 기능이 아니라 **도구를 부르는 공용 �
 - 시험: [work/timesfm_mcp_test/test_mcp.py](../work/timesfm_mcp_test/test_mcp.py) — 서버를 단독으로 띄우고 14개 항목 **모두 통과**.
   - `/health`, `/predict`, MCP 도구 목록 2개, `forecast` 결과 = `/predict` 결과, 분위수 9개와 p10 ≤ p50 ≤ p90, `forecast_csv` 결과 = `forecast` 결과, `last_n`, 허용 폴더 밖 경로 거부(`C:\Windows\win.ini`), 없는 열 거부, 값 1개 거부.
 - 측정: 모델 로드 3초, GPU 0 사용량 약 1.5G 증가. `stop-agent.ps1` 이 이 서버를 timesfm 서비스로 찾아 정상 종료.
-- 아직 안 함: Hermes·Claude Code 등록과 실제 대화 시험(4~6단계).
+### 4~6단계 결과 (2026-12-13)
+
+- config: [configs/qwen4-35b-hermes-timesfm.json](../configs/qwen4-35b-hermes-timesfm.json) — `qwen4-35b-hermes` + `qwen27b-timesfm` 의 timesfm 서비스. 시작 실측: llama-server 24초, TimesFM 3초, Hermes 앱 2초.
+- Hermes: `%LOCALAPPDATA%\hermes\config.yaml` 을 `config.yaml.bak.20261213_mcp` 로 백업한 뒤 파일 끝에 추가 (원래 `mcp_servers` 항목은 없었다). Hermes 에는 mcp 2.0.0 클라이언트가 들어 있다.
+  ```yaml
+  mcp_servers:
+    timesfm:
+      url: "http://127.0.0.1:8081/mcp"
+      timeout: 300
+      connect_timeout: 30
+  ```
+  - `hermes mcp list` → `timesfm ✓ enabled`, `hermes mcp test timesfm` → 연결 성공(4초), 도구 2개 발견.
+- Claude Code: 프로젝트 루트 [.mcp.json](../.mcp.json) 추가 (`type: http`, 같은 주소). 이 세션을 시작한 뒤에 만들어서 **아직 Claude 쪽 호출은 시험하지 못했다.** Claude Code 를 다시 시작하면 이 서버를 쓸지 승인을 묻는다.
+- Hermes(Qwen4) 실제 시험 — 명령줄 한 번 실행(`hermes.exe -z "..."`, 데스크톱 앱과 같은 `config.yaml`). 도구 이름은 알려주지 않았다.
+  1. "sample.csv 의 close 열로 다음 12스텝 예측, 처음 3개·p10/p90 첫 값·입력 개수" → `forecast_csv` 호출. 예측 135.71, 135.48, 135.45 (REST 직접 호출 135.7114, 135.4771, 135.4506 과 같음), 입력 200개. 33초.
+  2. "10, 12, …, 28 다음 4개를 TimesFM 으로" → `forecast` 호출. 30, 32, 34, 36. 23초. "분위수도 모두 같은 값"이라는 답도 REST 로 직접 확인한 결과와 같았다 (등차수열이라 p10~p90 이 모두 같음).
+  - 서버 로그에는 `/mcp` 요청만 있고 `/predict` 는 없었다 — 터미널 curl 이 아니라 MCP 도구로 불렀다.
+- 확인 못 한 것: Hermes 데스크톱 앱 창에서의 대화, Claude Code 쪽 호출.
 
 ## 7. 결정
 
@@ -142,9 +159,9 @@ MCP 는 새 모델이나 새 기능이 아니라 **도구를 부르는 공용 �
 | D1 | MCP 패키지 | conda `agents` 에 `mcp` 2.3.0 설치 | ✅ 완료 (사용자) |
 | D2 | 붙이는 방식 | 안 A — TimesFM 서버(`timesfm_server.py`)에 `/mcp` 추가 | ✅ 확정 (사용자) |
 | D3 | 도구 범위 | `forecast`, `forecast_csv` 2개로 시작 | ✅ 확정 (사용자) |
-| D4 | CSV 허용 폴더 | 제안: `D:\dev\project_agents\data\` 와 `D:\dev\project_agents\work\` 아래만 (구현 기본값으로 넣음, 환경 변수로 변경 가능) | ⬜ 사용자 확인 필요 |
-| D5 | 새 config 이름 | 제안: `qwen4-35b-hermes-timesfm` | ⬜ 사용자 확인 필요 |
-| D6 | Hermes 설정 변경 | `config.yaml` 백업 후 `mcp_servers.timesfm` 추가 | ⬜ 사용자 확인 필요 |
+| D4 | CSV 허용 폴더 | 제안: `D:\dev\project_agents\data\` 와 `D:\dev\project_agents\work\` 아래만 (구현 기본값, 환경 변수로 변경 가능) | ✅ 확정 (사용자) |
+| D5 | 새 config 이름 | `qwen4-35b-hermes-timesfm` | ✅ 확정 (사용자) |
+| D6 | Hermes·Claude 등록 | Hermes `config.yaml` 백업 후 `mcp_servers.timesfm` 추가, 프로젝트 `.mcp.json` 추가 | ✅ 확정 (사용자) |
 
 ## 8. 미리 알아둘 위험
 

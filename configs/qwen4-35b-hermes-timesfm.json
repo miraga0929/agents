@@ -1,0 +1,39 @@
+{
+  "description": "Qwen4-35B-A3B Q4_K_M (llama.cpp b13026) + TimesFM-3.0 (REST /predict + MCP /mcp) + Hermes. Hermes 와 Claude Code 가 MCP 로 TimesFM 을 호출한다.",
+  "_note": "qwen4-35b-hermes 에 qwen27b-timesfm 의 timesfm 서비스를 더한 구성. TimesFM MCP 주소: http://127.0.0.1:8081/mcp (Hermes config.yaml 의 mcp_servers.timesfm, 프로젝트 .mcp.json). 계획: docs/timesfm_mcp_plan_20261213.md",
+  "host": "127.0.0.1",
+  "llm": {
+    "backend": "llama",
+    "model_name": "qwen4-35b-a3b",
+    "server_exe": "D:\\dev\\project_agents\\bin\\llama.cpp-b13026\\llama-server.exe",
+    "log_dir": "D:\\dev\\project_agents\\bin\\llama.cpp-b13026",
+    "model_path": "D:\\dev\\project_agents\\models\\qwen4-35b-a3b\\Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+    "port": 8080,
+    "context": 65536,
+    "ngl": 999,
+    "extra_args": [],
+    "health_timeout_sec": 300
+  },
+  "services": [
+    {
+      "name": "timesfm",
+      "kind": "uvicorn",
+      "enabled": true,
+      "python": "C:\\Users\\paul7\\.conda\\envs\\agents\\python.exe",
+      "module": "timesfm_server:app",
+      "workdir": "D:\\dev\\project_agents\\services",
+      "port": 8081,
+      "health_path": "/health",
+      "health_mode": "status",
+      "health_timeout_sec": 180,
+      "env": {
+        "TIMESFM_MODEL_PATH": "D:\\dev\\project_agents\\models\\timesfm-3.0"
+      }
+    }
+  ],
+  "hermes": {
+    "launch": true,
+    "exe": "%LOCALAPPDATA%\\hermes\\hermes-agent\\apps\\desktop\\release\\win-unpacked\\Hermes.exe",
+    "config": "%LOCALAPPDATA%\\hermes\\config.yaml"
+  }
+}

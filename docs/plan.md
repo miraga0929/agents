@@ -101,7 +101,7 @@ conda activate agents
 - 검증 완료: 경로 존재 여부(`llama-server.exe`, `Hermes.exe`, 모델 파일), `/health` 폴링 로직, llama-server 기동(9초 소요) — 전부 정상.
 - 사용자가 직접 `scripts\start-agent.ps1`을 실행해 Hermes 데스크톱 창이 정상적으로 뜨는 것을 확인함. llama.cpp + Hermes Agent(데스크톱 UI) 로컬 파이프라인 1~3단계 end-to-end 동작 확인 완료.
 
-## 4. TimesFM-3.0 HTTP 서버 구축 — ✅ 서버는 완료, 스킬 연동은 미완료 (2026-09-07)
+## 4. TimesFM-3.0 HTTP 서버 구축 — ✅ 서버 완료 (2026-09-07), ✅ MCP 연동 완료 (2026-12-13)
 
 TimesFM은 LLM이 아니라 순수 수치 예측 모델이라 "대화 상대"가 아닌 **Qwen(Hermes)이 필요할 때 호출하는 도구**로 연결한다. 두 가지 방식(CLI 스킬 vs 경량 HTTP 서버) 중 **경량 HTTP 서버 방식을 채택** — llama-server와 동일한 패턴으로 상시 로드해두면 응답이 빠르고 구조가 일관됨.
 
@@ -128,7 +128,9 @@ MCP를 쓰는 게 아니라 **Hermes에 내장된 자체 스킬/툴 콜링 시�
 
 즉 Qwen과 TimesFM 둘 다 상시 백그라운드 서버로 떠 있고, 사용자는 Hermes 하나와만 대화하면 되며 어느 모델을 언제 쓸지는 Qwen이 스킬 정의를 참고해 스스로 판단한다.
 
-**미완료 — 다음 단계**: 위 3번의 `SKILL.md`가 아직 작성되지 않음. 이게 있어야 Qwen이 TimesFM 호출을 실제로 트리거함. 그 전까지는 TimesFM 서버가 떠 있어도 Hermes가 "언제 써야 하는지" 모르는 상태 (수동으로 curl 등으로 호출하는 것은 가능).
+**→ 2026-12-13 MCP 로 해결**: 3번의 Hermes 스킬 대신 TimesFM 서버에 MCP 엔드포인트를 붙여 Hermes 가 도구로 직접 부르게 했다. [timesfm_mcp_plan_20261213.md](timesfm_mcp_plan_20261213.md) 참고. 아래는 당시 기록.
+
+(당시) **미완료 — 다음 단계**: 위 3번의 `SKILL.md`가 아직 작성되지 않음. 이게 있어야 Qwen이 TimesFM 호출을 실제로 트리거함. 그 전까지는 TimesFM 서버가 떠 있어도 Hermes가 "언제 써야 하는지" 모르는 상태 (수동으로 curl 등으로 호출하는 것은 가능).
 
 ## 5. Qwen4-35B-A3B 도입 — ✅ 설치 완료 (2026-12-06, 예정보다 하루 앞당김), 비교 테스트는 진행 중
 
@@ -146,7 +148,7 @@ MCP를 쓰는 게 아니라 **Hermes에 내장된 자체 스킬/툴 콜링 시�
 3. ✅ llama.cpp(CUDA 빌드) 설치 후 `llama-server`로 Qwen 모델 서빙 확인
 4. ✅ Hermes Agent 공식 인스톨러 실행 → `hermes config set`으로 llama.cpp 엔드포인트 연결, 데스크톱 UI 빌드
 5. ✅ TimesFM을 HTTP 서버로 구축, 실행 스크립트에 통합
-6. ⬜ TimesFM 호출용 Hermes 스킬(`SKILL.md`) 작성 및 등록 — **다음에 진행**
+6. ✅ TimesFM 호출 연동 — Hermes 스킬 대신 **MCP** 로 구현 (2026-12-13). TimesFM 서버에 `/mcp`(도구 `forecast`, `forecast_csv`)를 붙이고 Hermes·Claude Code 에 등록. Hermes(Qwen4)가 자연어 요청만으로 도구를 호출하는 것까지 확인 — [timesfm_mcp_plan_20261213.md](timesfm_mcp_plan_20261213.md)
 7. ⬜ 뉴스/공시 스크래핑 도구 연동 (정성적 분석용)
 8. ⬜ 실제 종목 데이터로 end-to-end 리포트 생성 테스트
 9. 🔶 Qwen4-35B-A3B 설치 ✅ (2026-12-06) / Qwen3.8-27B 와 비교 테스트 ⬜ — [qwen4_install_plan_20261207.md](qwen4_install_plan_20261207.md), [work_log_20261206_0000.md](work_log_20261206_0000.md)
