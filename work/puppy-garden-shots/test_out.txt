@@ -1,0 +1,9 @@
+SHOT 1_title
+SHOT 2_stage1
+SHOT 3_notyet
+SHOT 4_clear
+SHOT 5_stage2
+SHOT 6_stage2_hud
+SHOT 7_stage3
+SHOT 8_fail
+SHOT 9_end

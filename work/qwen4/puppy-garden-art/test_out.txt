@@ -1,0 +1,2 @@
+PASS no new globals
+SHOT C:/Users/paul7/AppData/Roaming/LOVE/puppy-garden/art.png

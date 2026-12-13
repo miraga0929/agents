@@ -1,0 +1,45 @@
+PASS require stages
+PASS 3 stages
+PASS stage 1 name
+PASS stage 1 missions
+PASS stage 1 10x16
+PASS stage 1 allowed chars
+PASS stage 1 one S one H
+PASS stage 1 B count
+PASS stage 1 O count
+PASS stage 1 T+F count
+PASS stage 1 P count
+PASS stage 1 L count
+PASS stage 1 cat count
+PASS stage 1 reachable
+PASS stage 2 name
+PASS stage 2 missions
+PASS stage 2 10x16
+PASS stage 2 allowed chars
+PASS stage 2 one S one H
+PASS stage 2 B count
+PASS stage 2 O count
+PASS stage 2 T+F count
+PASS stage 2 P count
+PASS stage 2 L count
+PASS stage 2 cat count
+PASS stage 2 cat 1
+PASS stage 2 reachable
+PASS stage 2 S and H on opposite sides
+PASS stage 3 name
+PASS stage 3 missions
+PASS stage 3 10x16
+PASS stage 3 allowed chars
+PASS stage 3 one S one H
+PASS stage 3 B count
+PASS stage 3 O count
+PASS stage 3 T+F count
+PASS stage 3 P count
+PASS stage 3 L count
+PASS stage 3 cat count
+PASS stage 3 cat 1
+PASS stage 3 cat 2
+PASS stage 3 cat 3
+PASS stage 3 reachable
+PASS stage 3 S and H on opposite sides
+STAGECHECK 44/44

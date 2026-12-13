@@ -1,0 +1,21 @@
+PASS newStage start
+PASS move free
+PASS move diagonal
+PASS tree blocks
+PASS map edge blocks
+PASS bone pickup
+PASS ball pickup
+PASS flower step
+PASS puddle hurts
+PASS invuln protects
+PASS cat bounces
+PASS cat hurts
+PASS out of hearts
+PASS home not yet
+PASS home clear
+PASS home failed
+PASS mission text
+PASS stages valid
+PASS validate rejects
+PASS art draws
+SELFTEST 20/20
