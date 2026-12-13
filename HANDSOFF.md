@@ -1,18 +1,20 @@
 # HANDSOFF — project_agents
 
-마지막 갱신: 2026-12-13 (TimesFM MCP — [timesfm_mcp_plan_20261213.md](docs/timesfm_mcp_plan_20261213.md)). 게임 관련 항목은 2026-12-06 23:28 기준 ([work_log_20261206_2240.md](docs/work_log_20261206_2240.md))
+마지막 갱신: 2026-12-13 20:14 ([work_log_20261213_2014.md](docs/work_log_20261213_2014.md))
 
 ## 지금 상태
 
-- 1단계(llama.cpp + Hermes) ✅, 2단계(로컬 모델 서브에이전트 `qwen4-local`) ✅, 3단계(오케스트레이션으로 게임·이미지·영상 만들기) 🔶 첫 시험 시작.
-- 3단계 첫 시험: **Love2D 로 "화살표로 움직이는 사각형"(`games\hello-square-love2d\`)** 을 Claude 계획 + Qwen4 개발로 만드는 중. 계획은 로그 6절.
-- 23:28 기준 GPU 스택은 아무것도 떠 있지 않다. hello-square 개발을 위해 `qwen4-35b` 를 켤 예정.
+- 1단계(llama.cpp + Hermes) ✅, 2단계(로컬 모델 서브에이전트 `qwen4-local`) ✅, 3단계(오케스트레이션으로 게임·이미지·영상 만들기) 🔶 첫 시험 완료.
+- 3단계 첫 시험 **hello-square (Love2D, `games\hello-square-love2d\`)**: v2 강아지(4방향 + 걷기 2프레임)까지 Claude 기획 + Qwen4 개발로 완성, 자동 검증 통과(selftest 17/17). 실행은 `run.bat`. 사용자 확인(기획서 7절 7~9) 기록만 남음.
+- 모든 게임은 `game-dev` 스킬(기획서 → 승인 → 구현 → 검증)을 따른다.
 - Hermes 를 Qwen4 로 쓰는 config `qwen4-35b-hermes` 추가됨. Hermes 의 기본 모델은 아직 27B(`qwen27b`)로 본다.
 - **TimesFM MCP 완료 (2026-12-13)**: TimesFM 서버(8081)에 `/mcp`(도구 `forecast`, `forecast_csv`) 추가. Hermes(`config.yaml` 의 `mcp_servers.timesfm`)와 Claude Code(`.mcp.json`)에 등록. Hermes(Qwen4)가 자연어 요청만으로 도구를 호출하는 것 확인. 새 config `qwen4-35b-hermes-timesfm`.
-- 2026-12-13 기준 `qwen4-35b-hermes-timesfm` 이 **켜져 있다** (Qwen4 8080, TimesFM 8081, Hermes 앱). 사용자가 Hermes 앱에서 직접 시험하려고 그대로 둠.
+- 2026-12-13 20:14 기준 Qwen4(8080)와 TimesFM(8081)이 **켜져 있다**. Hermes 앱은 꺼져 있다. 사용자가 끄라고 하지 않아 그대로 둠.
 
 ## 최근 한 일
 
+- game-dev 스킬, hello-square v1(사각형)·v2(강아지), `run.bat`, Claude Code timesfm MCP 승인(`settings.local.json`) → [work_log_20261213_2014.md](docs/work_log_20261213_2014.md)
+- 별도 프로젝트 로또 분석(Claude 직접): `D:\dev\project_probs\toolbox\prob\docs\work_log_20261213_2014.md`
 - TimesFM 을 MCP 로 연동 (conda `agents` 에 mcp 2.3.0 설치, 서버 구현, 단독 시험 14개 통과, Hermes 등록과 실제 시험) → [timesfm_mcp_plan_20261213.md](docs/timesfm_mcp_plan_20261213.md)
 - 스택 실행 점검, `qwen4-35b-hermes` 추가와 도구 호출 시험, 엔진 비교·결정 → [work_log_20261206_2240.md](docs/work_log_20261206_2240.md) 5~6절
 - 저장소 구조 변경, 프로젝트 목적 변경, GameDevPlan 검토, 기록 규칙 → 같은 로그 1~4절
@@ -20,8 +22,9 @@
 
 ## 다음 할 일
 
-- [ ] Claude Code 에서 TimesFM MCP 호출 시험: Claude Code 재시작 → `.mcp.json` 의 `timesfm` 승인 → `forecast_csv` 로 `work\timesfm_mcp_test\sample.csv` 예측, Hermes 결과와 비교
-- [ ] hello-square (Love2D): Love2D 11.5 설치(`bin\love-11.5\`) → Claude 설계 → `qwen4-local` 이 `main.lua` 작성 → `--selftest` 검증 → 사용자가 직접 실행
+- [ ] hello-square: 사용자 확인(기획서 7절 7~9: 화면, 조작, Esc) 결과를 기록하고 상태를 "검증 완료"로
+- [ ] Claude Code 에서 TimesFM MCP 호출 시험: `timesfm` 승인은 `settings.local.json` 에 넣어 둠 → `forecast_csv` 로 `work\timesfm_mcp_test\sample.csv` 예측, Hermes 결과와 비교
+- [ ] 다음 게임 기획 (`game-dev` 스킬 절차)
 - [ ] `docs\plan.md` 를 새 목적(3단계) 기준으로 정리
 - [ ] `agent-progress` mod 가 옛 경로(`agents\status\progress.json`)를 쓰는지 확인
 - [ ] GitHub `pskills` 저장소 보관 처리, 문제 없으면 `D:\dev\_backup\project_agents_git_20261206\` 삭제
@@ -46,6 +49,8 @@
 - GPU 스택(LLM 서버, ComfyUI)이 이미 떠 있으면 새로 띄우기 전에 사용자에게 묻는다.
 - TimesFM MCP 는 TimesFM 이 떠 있는 config(`qwen27b-timesfm`, `qwen4-35b-hermes-timesfm`)에서만 쓸 수 있다. Flash-Next(`qwen-flash`)는 GPU·RAM 이 부족해 TimesFM 과 같이 못 띄운다. Hermes `config.yaml` 백업: `config.yaml.bak.20261213_mcp`.
 - 커밋 메시지에 `Co-Authored-By` 줄을 넣지 않는다.
+- Love2D 자체 시험은 반드시 20초 제한으로 돌린다 (`main.lua` 가 없으면 검은 창으로 멈춤). 명령은 `game-dev` 스킬에 있다.
+- 로또 분석은 이 저장소가 아니라 `D:\dev\project_probs\toolbox` 저장소(브랜치 `My_personal_data`)에서 한다. `all_data.csv` 는 최신 회차가 첫 줄이다.
 
 ## 참고 문서
 
@@ -53,4 +58,4 @@
 - 게임 계획: `D:\dev\vaults\08_Ideas\GameDevPlan.md`
 - 처음 설계(시계열): `D:\dev\vaults\05_Develop_AI_Agents\01_SetupAIAgents\00_Design.md`
 - 진행 계획: [docs/plan.md](docs/plan.md)
-- 스택 실행: `local-agent` 스킬, 서브에이전트: `local-llm-subagents` 스킬, 기록: `work-log` 스킬
+- 스택 실행: `local-agent` 스킬, 서브에이전트: `local-llm-subagents` 스킬, 게임: `game-dev` 스킬, 기록: `work-log` 스킬
